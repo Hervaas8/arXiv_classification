@@ -218,3 +218,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Datos originales
+data/raw/
+
+# Modelos y caché
+checkpoints/
+.cache/
+wandb/
+
+# Entornos y credenciales
+.venv/
+venv/
+.env
+.env.*
+
+# Logs de ejecución
+*.log
