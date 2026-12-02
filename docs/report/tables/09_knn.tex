@@ -1,0 +1,15 @@
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Complemento kNN del ensemble SciBERT de cuatro semillas.}
+\label{tab:knn}
+\begin{tabular}{lrr}
+\toprule
+Sistema & F1 validación & F1 cruzado \\
+\midrule
+SciBERT, cuatro semillas & \num{0.3749} & \num{0.3635} \\
+SciBERT + kNN (k=3) & \num{0.3912} & \num{0.3822} \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}\begin{minipage}{.97\linewidth}\footnotesize Semillas 7, 42, 123 y 2026. El sistema enviado utiliza mezcla kNN de peso 0,4 y voto softmax con temperatura 0,1; los vecinos se agregan por grupo de entrenamiento.\end{minipage}
+\end{table}

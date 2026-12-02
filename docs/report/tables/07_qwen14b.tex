@@ -1,0 +1,17 @@
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Qwen 14B y su complementariedad con el ensemble de referencia.}
+\label{tab:qwen14b}
+\begin{tabular}{lrr}
+\toprule
+Sistema & F1 validación & F1 cruzado \\
+\midrule
+Ensemble 4B + 8B & \num{0.4212} & \num{0.4025} \\
+25\,\% 14B + 75\,\% ensemble & \num{0.4119} & \num{0.3946} \\
+50\,\% 14B + 50\,\% ensemble & \num{0.4136} & \num{0.4057} \\
+Qwen 14B individual & \num{0.4026} & \num{0.3985} \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}\begin{minipage}{.97\linewidth}\footnotesize 14B se evalúa con una sola semilla. Su checkpoint tiene postentrenamiento; las referencias 4B y 8B son Base. La comparación no aísla exclusivamente el efecto del tamaño.\end{minipage}
+\end{table}

@@ -1,0 +1,17 @@
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Evaluación descriptiva en holdout antes y después de reentrenar.}
+\label{tab:holdout}
+\begin{tabular}{lrrrr}
+\toprule
+Sistema & Entrenamiento & F1 macro & Accuracy & Hamming loss \\
+\midrule
+SciBERT & Train & \num{0.3451} & \num{0.4280} & \num{0.0310} \\
+SciBERT & Train + validación & \num{0.3416} & \num{0.4099} & \num{0.0327} \\
+Ensemble Qwen & Train & \num{0.4134} & \num{0.4597} & \num{0.0282} \\
+Ensemble Qwen & Train + validación & \num{0.4064} & \num{0.4266} & \num{0.0302} \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}\begin{minipage}{.97\linewidth}\footnotesize Se mantienen los umbrales fijados antes de evaluar holdout. El conjunto unido de train y validación contiene 27.683 registros exactos únicos. La comparación es descriptiva y no equivale a una mejora garantizada por añadir datos.\end{minipage}
+\end{table}

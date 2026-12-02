@@ -1,0 +1,10 @@
+{
+  "origin": "Resultados comunicados por el usuario en la conversación; las etiquetas oficiales no están disponibles",
+  "latest_user_statement": "el test de lo reentrenado a dado 0,244",
+  "full_data_score": 0.244,
+  "score_archive_or_threshold_variant": "Confirmado por el usuario: umbrales ajustados heredados",
+  "classical_section": "Reservada para el compañero; no redactada en este proyecto",
+  "baseline_origin": "Tabla de sistemas base incluida en las imágenes del enunciado aportadas por el usuario",
+  "confirmed_zip": "qwen4b_head3em4_qwen8b_all_labeled_data.zip",
+  "confirmation": "Respuesta asíncrona del usuario: Umbrales ajustados"
+}

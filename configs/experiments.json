@@ -1,0 +1,2812 @@
+{
+  "families": {
+    "encoders": {
+      "train_batch_size": 8,
+      "eval_batch_size": 16,
+      "gradient_accumulation_steps": 4
+    },
+    "qwen": {
+      "padding_side": "right",
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ],
+      "weight_decay": 0.01,
+      "max_grad_norm": 1.0,
+      "micro_batch_size": 8,
+      "gradient_accumulation_steps": 4,
+      "scheduler": "linear",
+      "gradient_checkpointing_use_reentrant": false,
+      "loss": "weighted_bce_sqrt_negative_positive_ratio_train_only",
+      "precision": "bf16_backbone_fp32_head_and_loss",
+      "eval_batch_size": 16,
+      "warmup_ratio": 0.1,
+      "selection_metric": "f1_at_0_5",
+      "logging_steps": 25,
+      "loss_type": "weighted_bce",
+      "text_mode": "title_abstract"
+    }
+  },
+  "experiments": {
+    "search__roberta_title512_lr1em5_bce_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "roberta_title512_lr1em5_bce_seed123",
+        "model_name": "FacebookAI/roberta-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 1e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "search__roberta_title512_lr1em5_bce_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "roberta_title512_lr1em5_bce_seed42",
+        "model_name": "FacebookAI/roberta-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 1e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "search__roberta_title512_lr1em5_weighted_bce_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "roberta_title512_lr1em5_weighted_bce_seed123",
+        "model_name": "FacebookAI/roberta-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 1e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "search__roberta_title512_lr1em5_weighted_bce_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "roberta_title512_lr1em5_weighted_bce_seed42",
+        "model_name": "FacebookAI/roberta-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 1e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "search__roberta_title512_lr2em5_bce_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "roberta_title512_lr2em5_bce_seed123",
+        "model_name": "FacebookAI/roberta-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "search__roberta_title512_lr2em5_bce_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "roberta_title512_lr2em5_bce_seed42",
+        "model_name": "FacebookAI/roberta-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "search__roberta_title512_lr2em5_weighted_bce_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "roberta_title512_lr2em5_weighted_bce_seed123",
+        "model_name": "FacebookAI/roberta-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "search__roberta_title512_lr2em5_weighted_bce_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "roberta_title512_lr2em5_weighted_bce_seed42",
+        "model_name": "FacebookAI/roberta-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "search__roberta_title512_lr5em5_bce_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "roberta_title512_lr5em5_bce_seed123",
+        "model_name": "FacebookAI/roberta-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 5e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "search__roberta_title512_lr5em5_bce_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "roberta_title512_lr5em5_bce_seed42",
+        "model_name": "FacebookAI/roberta-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 5e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "search__roberta_title512_lr5em5_weighted_bce_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "roberta_title512_lr5em5_weighted_bce_seed123",
+        "model_name": "FacebookAI/roberta-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 5e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "search__roberta_title512_lr5em5_weighted_bce_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "roberta_title512_lr5em5_weighted_bce_seed42",
+        "model_name": "FacebookAI/roberta-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 5e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "search__scibert_title512_lr1em5_bce_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "scibert_title512_lr1em5_bce_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 1e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "search__scibert_title512_lr1em5_bce_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "scibert_title512_lr1em5_bce_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 1e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "search__scibert_title512_lr1em5_weighted_bce_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "scibert_title512_lr1em5_weighted_bce_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 1e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "search__scibert_title512_lr1em5_weighted_bce_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "scibert_title512_lr1em5_weighted_bce_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 1e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "search__scibert_title512_lr2em5_bce_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "scibert_title512_lr2em5_bce_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "search__scibert_title512_lr2em5_bce_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "scibert_title512_lr2em5_bce_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "search__scibert_title512_lr2em5_weighted_bce_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "scibert_title512_lr2em5_weighted_bce_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "search__scibert_title512_lr2em5_weighted_bce_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "scibert_title512_lr2em5_weighted_bce_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "search__scibert_title512_lr5em5_bce_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "scibert_title512_lr5em5_bce_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 5e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "search__scibert_title512_lr5em5_bce_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "scibert_title512_lr5em5_bce_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 5e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "search__scibert_title512_lr5em5_weighted_bce_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "scibert_title512_lr5em5_weighted_bce_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 5e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "search__scibert_title512_lr5em5_weighted_bce_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "scibert_title512_lr5em5_weighted_bce_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 5e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "encoder_search__deberta_v3_title512_lr1em5_weighted_bce_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "deberta_v3_title512_lr1em5_weighted_bce_seed123",
+        "model_name": "microsoft/deberta-v3-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 1e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "encoder_search__deberta_v3_title512_lr1em5_weighted_bce_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "deberta_v3_title512_lr1em5_weighted_bce_seed42",
+        "model_name": "microsoft/deberta-v3-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 1e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "encoder_search__deberta_v3_title512_lr2em5_weighted_bce_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "deberta_v3_title512_lr2em5_weighted_bce_seed123",
+        "model_name": "microsoft/deberta-v3-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "encoder_search__deberta_v3_title512_lr2em5_weighted_bce_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "deberta_v3_title512_lr2em5_weighted_bce_seed42",
+        "model_name": "microsoft/deberta-v3-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "encoder_search__deberta_v3_title512_lr3em5_weighted_bce_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "deberta_v3_title512_lr3em5_weighted_bce_seed123",
+        "model_name": "microsoft/deberta-v3-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 3e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "encoder_search__deberta_v3_title512_lr3em5_weighted_bce_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "deberta_v3_title512_lr3em5_weighted_bce_seed42",
+        "model_name": "microsoft/deberta-v3-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 3e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "encoder_search__deberta_v3_title512_lr5em5_weighted_bce_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "deberta_v3_title512_lr5em5_weighted_bce_seed123",
+        "model_name": "microsoft/deberta-v3-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 5e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "encoder_search__deberta_v3_title512_lr5em5_weighted_bce_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "deberta_v3_title512_lr5em5_weighted_bce_seed42",
+        "model_name": "microsoft/deberta-v3-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 5e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "encoder_search__deberta_v3_title512_lr5em6_weighted_bce_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "deberta_v3_title512_lr5em6_weighted_bce_seed123",
+        "model_name": "microsoft/deberta-v3-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 5e-06,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "encoder_search__deberta_v3_title512_lr5em6_weighted_bce_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "deberta_v3_title512_lr5em6_weighted_bce_seed42",
+        "model_name": "microsoft/deberta-v3-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 5e-06,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "encoder_search__modernbert_title512_lr1em5_weighted_bce_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "modernbert_title512_lr1em5_weighted_bce_seed123",
+        "model_name": "answerdotai/ModernBERT-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 1e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0,
+        "model_kwargs": {
+          "reference_compile": false,
+          "attn_implementation": "sdpa"
+        }
+      }
+    },
+    "encoder_search__modernbert_title512_lr1em5_weighted_bce_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "modernbert_title512_lr1em5_weighted_bce_seed42",
+        "model_name": "answerdotai/ModernBERT-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 1e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0,
+        "model_kwargs": {
+          "reference_compile": false,
+          "attn_implementation": "sdpa"
+        }
+      }
+    },
+    "encoder_search__modernbert_title512_lr2em5_weighted_bce_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "modernbert_title512_lr2em5_weighted_bce_seed123",
+        "model_name": "answerdotai/ModernBERT-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0,
+        "model_kwargs": {
+          "reference_compile": false,
+          "attn_implementation": "sdpa"
+        }
+      }
+    },
+    "encoder_search__modernbert_title512_lr2em5_weighted_bce_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "modernbert_title512_lr2em5_weighted_bce_seed42",
+        "model_name": "answerdotai/ModernBERT-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0,
+        "model_kwargs": {
+          "reference_compile": false,
+          "attn_implementation": "sdpa"
+        }
+      }
+    },
+    "encoder_search__modernbert_title512_lr3em5_weighted_bce_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "modernbert_title512_lr3em5_weighted_bce_seed123",
+        "model_name": "answerdotai/ModernBERT-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 3e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0,
+        "model_kwargs": {
+          "reference_compile": false,
+          "attn_implementation": "sdpa"
+        }
+      }
+    },
+    "encoder_search__modernbert_title512_lr3em5_weighted_bce_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "modernbert_title512_lr3em5_weighted_bce_seed42",
+        "model_name": "answerdotai/ModernBERT-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 3e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0,
+        "model_kwargs": {
+          "reference_compile": false,
+          "attn_implementation": "sdpa"
+        }
+      }
+    },
+    "encoder_search__modernbert_title512_lr5em5_weighted_bce_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "modernbert_title512_lr5em5_weighted_bce_seed123",
+        "model_name": "answerdotai/ModernBERT-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 5e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0,
+        "model_kwargs": {
+          "reference_compile": false,
+          "attn_implementation": "sdpa"
+        }
+      }
+    },
+    "encoder_search__modernbert_title512_lr5em5_weighted_bce_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "modernbert_title512_lr5em5_weighted_bce_seed42",
+        "model_name": "answerdotai/ModernBERT-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 5e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0,
+        "model_kwargs": {
+          "reference_compile": false,
+          "attn_implementation": "sdpa"
+        }
+      }
+    },
+    "encoder_search__modernbert_title512_lr5em6_weighted_bce_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "modernbert_title512_lr5em6_weighted_bce_seed123",
+        "model_name": "answerdotai/ModernBERT-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 5e-06,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0,
+        "model_kwargs": {
+          "reference_compile": false,
+          "attn_implementation": "sdpa"
+        }
+      }
+    },
+    "encoder_search__modernbert_title512_lr5em6_weighted_bce_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "modernbert_title512_lr5em6_weighted_bce_seed42",
+        "model_name": "answerdotai/ModernBERT-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 5e-06,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0,
+        "model_kwargs": {
+          "reference_compile": false,
+          "attn_implementation": "sdpa"
+        }
+      }
+    },
+    "overnight__night_scibert_e16_decay0p001_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "night_scibert_e16_decay0p001_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 16,
+        "weight_decay": 0.001,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 4,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "overnight__night_scibert_e16_decay0p001_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "night_scibert_e16_decay0p001_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 16,
+        "weight_decay": 0.001,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 4,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "overnight__night_scibert_e16_decay0p05_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "night_scibert_e16_decay0p05_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 16,
+        "weight_decay": 0.05,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 4,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "overnight__night_scibert_e16_decay0p05_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "night_scibert_e16_decay0p05_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 16,
+        "weight_decay": 0.05,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 4,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "overnight__night_scibert_e16_decay0p1_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "night_scibert_e16_decay0p1_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 16,
+        "weight_decay": 0.1,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 4,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "overnight__night_scibert_e16_decay0p1_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "night_scibert_e16_decay0p1_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 16,
+        "weight_decay": 0.1,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 4,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "overnight__night_scibert_e16_lr1em5_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "night_scibert_e16_lr1em5_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 1e-05,
+        "epochs": 16,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 4,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "overnight__night_scibert_e16_lr1em5_seed2026": {
+      "family": "encoders",
+      "overrides": {
+        "name": "night_scibert_e16_lr1em5_seed2026",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 1e-05,
+        "epochs": 16,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 4,
+        "loss_type": "weighted_bce",
+        "seed": 2026,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "overnight__night_scibert_e16_lr1em5_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "night_scibert_e16_lr1em5_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 1e-05,
+        "epochs": 16,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 4,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "overnight__night_scibert_e16_lr2em5_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "night_scibert_e16_lr2em5_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 16,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 4,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "overnight__night_scibert_e16_lr2em5_seed2026": {
+      "family": "encoders",
+      "overrides": {
+        "name": "night_scibert_e16_lr2em5_seed2026",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 16,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 4,
+        "loss_type": "weighted_bce",
+        "seed": 2026,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "overnight__night_scibert_e16_lr2em5_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "night_scibert_e16_lr2em5_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 16,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 4,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "overnight__night_scibert_e16_lr5em5_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "night_scibert_e16_lr5em5_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 5e-05,
+        "epochs": 16,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 4,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "overnight__night_scibert_e16_lr5em5_seed2026": {
+      "family": "encoders",
+      "overrides": {
+        "name": "night_scibert_e16_lr5em5_seed2026",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 5e-05,
+        "epochs": 16,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 4,
+        "loss_type": "weighted_bce",
+        "seed": 2026,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "overnight__night_scibert_e16_lr5em5_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "night_scibert_e16_lr5em5_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 5e-05,
+        "epochs": 16,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 4,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "overnight__night_scibert_e16_warmup20_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "night_scibert_e16_warmup20_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 16,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.2,
+        "early_stopping_patience": 4,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "overnight__night_scibert_e16_warmup20_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "night_scibert_e16_warmup20_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 16,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.2,
+        "early_stopping_patience": 4,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "overnight__night_scibert_e16_warmup3_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "night_scibert_e16_warmup3_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 16,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.03,
+        "early_stopping_patience": 4,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "overnight__night_scibert_e16_warmup3_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "night_scibert_e16_warmup3_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 16,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.03,
+        "early_stopping_patience": 4,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "overnight__night_scibert_e24_lr1em5_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "night_scibert_e24_lr1em5_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 1e-05,
+        "epochs": 24,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 4,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "overnight__night_scibert_e24_lr1em5_seed2026": {
+      "family": "encoders",
+      "overrides": {
+        "name": "night_scibert_e24_lr1em5_seed2026",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 1e-05,
+        "epochs": 24,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 4,
+        "loss_type": "weighted_bce",
+        "seed": 2026,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "overnight__night_scibert_e24_lr1em5_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "night_scibert_e24_lr1em5_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 1e-05,
+        "epochs": 24,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 4,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "overnight__night_scibert_e24_lr2em5_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "night_scibert_e24_lr2em5_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 24,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 4,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "overnight__night_scibert_e24_lr2em5_seed2026": {
+      "family": "encoders",
+      "overrides": {
+        "name": "night_scibert_e24_lr2em5_seed2026",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 24,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 4,
+        "loss_type": "weighted_bce",
+        "seed": 2026,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "overnight__night_scibert_e24_lr2em5_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "night_scibert_e24_lr2em5_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 24,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 4,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "overnight__night_scibert_e24_lr5em5_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "night_scibert_e24_lr5em5_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 5e-05,
+        "epochs": 24,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 4,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "overnight__night_scibert_e24_lr5em5_seed2026": {
+      "family": "encoders",
+      "overrides": {
+        "name": "night_scibert_e24_lr5em5_seed2026",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 5e-05,
+        "epochs": 24,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 4,
+        "loss_type": "weighted_bce",
+        "seed": 2026,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "overnight__night_scibert_e24_lr5em5_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "night_scibert_e24_lr5em5_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 5e-05,
+        "epochs": 24,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 4,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0
+      }
+    },
+    "campaign__campaign_abstract_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "campaign_abstract_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0,
+        "variant": "abstract"
+      }
+    },
+    "campaign__campaign_abstract_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "campaign_abstract_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0,
+        "variant": "abstract"
+      }
+    },
+    "campaign__campaign_cls_last4_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "campaign_cls_last4_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0,
+        "variant": "cls_last4",
+        "pooling": "cls_last4"
+      }
+    },
+    "campaign__campaign_cls_last4_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "campaign_cls_last4_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0,
+        "variant": "cls_last4",
+        "pooling": "cls_last4"
+      }
+    },
+    "campaign__campaign_llrd090_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "campaign_llrd090_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0,
+        "variant": "llrd090",
+        "layer_lr_decay": 0.9
+      }
+    },
+    "campaign__campaign_llrd090_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "campaign_llrd090_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0,
+        "variant": "llrd090",
+        "layer_lr_decay": 0.9
+      }
+    },
+    "campaign__campaign_llrd095_confirm_seed2026": {
+      "family": "encoders",
+      "overrides": {
+        "name": "campaign_llrd095_confirm_seed2026",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 2026,
+        "pos_weight_cap": 10.0,
+        "variant": "llrd095_confirm",
+        "layer_lr_decay": 0.95
+      }
+    },
+    "campaign__campaign_llrd095_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "campaign_llrd095_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0,
+        "variant": "llrd095",
+        "layer_lr_decay": 0.95
+      }
+    },
+    "campaign__campaign_llrd095_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "campaign_llrd095_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0,
+        "variant": "llrd095",
+        "layer_lr_decay": 0.95
+      }
+    },
+    "campaign__campaign_mean_confirm_seed2026": {
+      "family": "encoders",
+      "overrides": {
+        "name": "campaign_mean_confirm_seed2026",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 2026,
+        "pos_weight_cap": 10.0,
+        "variant": "mean_confirm",
+        "pooling": "mean"
+      }
+    },
+    "campaign__campaign_mean_last4_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "campaign_mean_last4_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0,
+        "variant": "mean_last4",
+        "pooling": "mean_last4"
+      }
+    },
+    "campaign__campaign_mean_last4_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "campaign_mean_last4_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0,
+        "variant": "mean_last4",
+        "pooling": "mean_last4"
+      }
+    },
+    "campaign__campaign_mean_llrd095_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "campaign_mean_llrd095_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0,
+        "variant": "mean_llrd095",
+        "pooling": "mean",
+        "layer_lr_decay": 0.95
+      }
+    },
+    "campaign__campaign_mean_llrd095_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "campaign_mean_llrd095_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0,
+        "variant": "mean_llrd095",
+        "pooling": "mean",
+        "layer_lr_decay": 0.95
+      }
+    },
+    "campaign__campaign_mean_lr1em5_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "campaign_mean_lr1em5_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 1e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0,
+        "variant": "mean_lr1em5",
+        "pooling": "mean"
+      }
+    },
+    "campaign__campaign_mean_lr1em5_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "campaign_mean_lr1em5_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 1e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0,
+        "variant": "mean_lr1em5",
+        "pooling": "mean"
+      }
+    },
+    "campaign__campaign_mean_lr3em5_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "campaign_mean_lr3em5_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 3e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0,
+        "variant": "mean_lr3em5",
+        "pooling": "mean"
+      }
+    },
+    "campaign__campaign_mean_lr3em5_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "campaign_mean_lr3em5_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 3e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0,
+        "variant": "mean_lr3em5",
+        "pooling": "mean"
+      }
+    },
+    "campaign__campaign_mean_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "campaign_mean_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0,
+        "variant": "mean",
+        "pooling": "mean"
+      }
+    },
+    "campaign__campaign_mean_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "campaign_mean_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0,
+        "variant": "mean",
+        "pooling": "mean"
+      }
+    },
+    "campaign__campaign_mlm1_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "campaign_mlm1_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0,
+        "variant": "mlm1",
+        "mlm_epoch": 1
+      }
+    },
+    "campaign__campaign_mlm1_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "campaign_mlm1_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0,
+        "variant": "mlm1",
+        "mlm_epoch": 1
+      }
+    },
+    "campaign__campaign_mlm3_confirm_seed2026": {
+      "family": "encoders",
+      "overrides": {
+        "name": "campaign_mlm3_confirm_seed2026",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 2026,
+        "pos_weight_cap": 10.0,
+        "variant": "mlm3_confirm",
+        "mlm_epoch": 3
+      }
+    },
+    "campaign__campaign_mlm3_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "campaign_mlm3_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0,
+        "variant": "mlm3",
+        "mlm_epoch": 3
+      }
+    },
+    "campaign__campaign_mlm3_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "campaign_mlm3_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0,
+        "variant": "mlm3",
+        "mlm_epoch": 3
+      }
+    },
+    "campaign__campaign_reference_seed2026": {
+      "family": "encoders",
+      "overrides": {
+        "name": "campaign_reference_seed2026",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 2026,
+        "pos_weight_cap": 10.0,
+        "variant": "reference"
+      }
+    },
+    "campaign__campaign_reference_seed7": {
+      "family": "encoders",
+      "overrides": {
+        "name": "campaign_reference_seed7",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 7,
+        "pos_weight_cap": 10.0,
+        "variant": "reference"
+      }
+    },
+    "improvements__scibert_improve_ap_selection_lr2em5_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "scibert_improve_ap_selection_lr2em5_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0,
+        "selection_metric": "average_precision_macro"
+      }
+    },
+    "improvements__scibert_improve_ap_selection_lr2em5_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "scibert_improve_ap_selection_lr2em5_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0,
+        "selection_metric": "average_precision_macro"
+      }
+    },
+    "improvements__scibert_improve_asl_lr2em5_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "scibert_improve_asl_lr2em5_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "asl",
+        "seed": 123,
+        "selection_metric": "f1",
+        "loss_parameters": {
+          "gamma_neg": 4.0,
+          "gamma_pos": 1.0,
+          "clip": 0.05,
+          "eps": 1e-08,
+          "detach_focal": true
+        }
+      }
+    },
+    "improvements__scibert_improve_asl_lr2em5_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "scibert_improve_asl_lr2em5_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "asl",
+        "seed": 42,
+        "selection_metric": "f1",
+        "loss_parameters": {
+          "gamma_neg": 4.0,
+          "gamma_pos": 1.0,
+          "clip": 0.05,
+          "eps": 1e-08,
+          "detach_focal": true
+        }
+      }
+    },
+    "improvements__scibert_improve_distribution_balanced_lr2em5_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "scibert_improve_distribution_balanced_lr2em5_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "distribution_balanced",
+        "seed": 123,
+        "selection_metric": "f1",
+        "loss_parameters": {
+          "map_alpha": 0.1,
+          "map_beta": 10.0,
+          "map_gamma": 0.9,
+          "focal_alpha": 0.5,
+          "focal_gamma": 2.0,
+          "init_bias": 0.05,
+          "negative_scale": 2.0
+        }
+      }
+    },
+    "improvements__scibert_improve_distribution_balanced_lr2em5_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "scibert_improve_distribution_balanced_lr2em5_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "distribution_balanced",
+        "seed": 42,
+        "selection_metric": "f1",
+        "loss_parameters": {
+          "map_alpha": 0.1,
+          "map_beta": 10.0,
+          "map_gamma": 0.9,
+          "focal_alpha": 0.5,
+          "focal_gamma": 2.0,
+          "init_bias": 0.05,
+          "negative_scale": 2.0
+        }
+      }
+    },
+    "asl_ap__scibert_asl_ap_lr2em5_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "scibert_asl_ap_lr2em5_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "asl",
+        "seed": 123,
+        "selection_metric": "average_precision_macro",
+        "loss_parameters": {
+          "gamma_neg": 4.0,
+          "gamma_pos": 1.0,
+          "clip": 0.05,
+          "eps": 1e-08,
+          "detach_focal": true
+        }
+      }
+    },
+    "asl_ap__scibert_asl_ap_lr2em5_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "scibert_asl_ap_lr2em5_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "asl",
+        "seed": 42,
+        "selection_metric": "average_precision_macro",
+        "loss_parameters": {
+          "gamma_neg": 4.0,
+          "gamma_pos": 1.0,
+          "clip": 0.05,
+          "eps": 1e-08,
+          "detach_focal": true
+        }
+      }
+    },
+    "refine_weights__scibert_title512_lr2em5_weighted_bce_cap20_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "scibert_title512_lr2em5_weighted_bce_cap20_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 20
+      }
+    },
+    "refine_weights__scibert_title512_lr2em5_weighted_bce_cap20_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "scibert_title512_lr2em5_weighted_bce_cap20_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 20
+      }
+    },
+    "refine_weights__scibert_title512_lr2em5_weighted_bce_cap5_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "scibert_title512_lr2em5_weighted_bce_cap5_seed123",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 5
+      }
+    },
+    "refine_weights__scibert_title512_lr2em5_weighted_bce_cap5_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "scibert_title512_lr2em5_weighted_bce_cap5_seed42",
+        "model_name": "allenai/scibert_scivocab_uncased",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 5
+      }
+    },
+    "specter_finetune__specter_base_title512_lr1em5_weighted_bce_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "specter_base_title512_lr1em5_weighted_bce_seed123",
+        "model_name": "allenai/specter2_base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 1e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0,
+        "tokenizer_name": "allenai/specter2_base",
+        "model_kwargs": {
+          "revision": "3447645e1def9117997203454fa4495937bfbd83",
+          "local_files_only": false
+        },
+        "initialization_note": "SPECTER2 base, full encoder fine-tuning with new 28-label head; no pretrained task adapter",
+        "tokenizer_revision": "3447645e1def9117997203454fa4495937bfbd83"
+      }
+    },
+    "specter_finetune__specter_base_title512_lr1em5_weighted_bce_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "specter_base_title512_lr1em5_weighted_bce_seed42",
+        "model_name": "allenai/specter2_base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 1e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0,
+        "tokenizer_name": "allenai/specter2_base",
+        "model_kwargs": {
+          "revision": "3447645e1def9117997203454fa4495937bfbd83",
+          "local_files_only": false
+        },
+        "initialization_note": "SPECTER2 base, full encoder fine-tuning with new 28-label head; no pretrained task adapter",
+        "tokenizer_revision": "3447645e1def9117997203454fa4495937bfbd83"
+      }
+    },
+    "specter_finetune__specter_base_title512_lr2em5_weighted_bce_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "specter_base_title512_lr2em5_weighted_bce_seed123",
+        "model_name": "allenai/specter2_base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0,
+        "tokenizer_name": "allenai/specter2_base",
+        "model_kwargs": {
+          "revision": "3447645e1def9117997203454fa4495937bfbd83",
+          "local_files_only": false
+        },
+        "initialization_note": "SPECTER2 base, full encoder fine-tuning with new 28-label head; no pretrained task adapter",
+        "tokenizer_revision": "3447645e1def9117997203454fa4495937bfbd83"
+      }
+    },
+    "specter_finetune__specter_base_title512_lr2em5_weighted_bce_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "specter_base_title512_lr2em5_weighted_bce_seed42",
+        "model_name": "allenai/specter2_base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 2e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0,
+        "tokenizer_name": "allenai/specter2_base",
+        "model_kwargs": {
+          "revision": "3447645e1def9117997203454fa4495937bfbd83",
+          "local_files_only": false
+        },
+        "initialization_note": "SPECTER2 base, full encoder fine-tuning with new 28-label head; no pretrained task adapter",
+        "tokenizer_revision": "3447645e1def9117997203454fa4495937bfbd83"
+      }
+    },
+    "specter_finetune__specter_base_title512_lr3em5_weighted_bce_seed123": {
+      "family": "encoders",
+      "overrides": {
+        "name": "specter_base_title512_lr3em5_weighted_bce_seed123",
+        "model_name": "allenai/specter2_base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 3e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 123,
+        "pos_weight_cap": 10.0,
+        "tokenizer_name": "allenai/specter2_base",
+        "model_kwargs": {
+          "revision": "3447645e1def9117997203454fa4495937bfbd83",
+          "local_files_only": false
+        },
+        "initialization_note": "SPECTER2 base, full encoder fine-tuning with new 28-label head; no pretrained task adapter",
+        "tokenizer_revision": "3447645e1def9117997203454fa4495937bfbd83"
+      }
+    },
+    "specter_finetune__specter_base_title512_lr3em5_weighted_bce_seed42": {
+      "family": "encoders",
+      "overrides": {
+        "name": "specter_base_title512_lr3em5_weighted_bce_seed42",
+        "model_name": "allenai/specter2_base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 3e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "loss_type": "weighted_bce",
+        "seed": 42,
+        "pos_weight_cap": 10.0,
+        "tokenizer_name": "allenai/specter2_base",
+        "model_kwargs": {
+          "revision": "3447645e1def9117997203454fa4495937bfbd83",
+          "local_files_only": false
+        },
+        "initialization_note": "SPECTER2 base, full encoder fine-tuning with new 28-label head; no pretrained task adapter",
+        "tokenizer_revision": "3447645e1def9117997203454fa4495937bfbd83"
+      }
+    },
+    "lora_training__lr1em4_seed123": {
+      "family": "qwen",
+      "overrides": {
+        "name": "qwen3_4b_base_title512_lora_lr1em4_seed123",
+        "model_name": "Qwen/Qwen3-4B-Base",
+        "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+        "seed": 123,
+        "max_length": 512,
+        "pooling": "last_valid_attention_mask",
+        "rank": 16,
+        "alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_learning_rate": 0.0001,
+        "head_learning_rate": 0.001,
+        "pos_weight_cap": 10.0,
+        "epochs": 4,
+        "learning_rate": 0.0001
+      }
+    },
+    "lora_training__lr1em4_seed2026_epochs3_schedule4": {
+      "family": "qwen",
+      "overrides": {
+        "name": "qwen3_4b_base_title512_lora_lr1em4_seed2026_epochs3_schedule4",
+        "model_name": "Qwen/Qwen3-4B-Base",
+        "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+        "seed": 2026,
+        "max_length": 512,
+        "pooling": "last_valid_attention_mask",
+        "rank": 16,
+        "alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_learning_rate": 0.0001,
+        "head_learning_rate": 0.001,
+        "pos_weight_cap": 10.0,
+        "epochs": 3,
+        "learning_rate": 0.0001,
+        "scheduler_epochs": 4
+      }
+    },
+    "lora_training__lr1em4_seed42": {
+      "family": "qwen",
+      "overrides": {
+        "name": "qwen3_4b_base_title512_lora_lr1em4_seed42",
+        "model_name": "Qwen/Qwen3-4B-Base",
+        "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+        "seed": 42,
+        "max_length": 512,
+        "pooling": "last_valid_attention_mask",
+        "rank": 16,
+        "alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_learning_rate": 0.0001,
+        "head_learning_rate": 0.001,
+        "pos_weight_cap": 10.0,
+        "epochs": 4,
+        "learning_rate": 0.0001
+      }
+    },
+    "lora_training__lr5em5_seed123": {
+      "family": "qwen",
+      "overrides": {
+        "name": "qwen3_4b_base_title512_lora_lr5em5_seed123",
+        "model_name": "Qwen/Qwen3-4B-Base",
+        "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+        "seed": 123,
+        "max_length": 512,
+        "pooling": "last_valid_attention_mask",
+        "rank": 16,
+        "alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_learning_rate": 5e-05,
+        "head_learning_rate": 0.001,
+        "pos_weight_cap": 10.0,
+        "epochs": 4,
+        "learning_rate": 5e-05
+      }
+    },
+    "lora_training__lr5em5_seed42": {
+      "family": "qwen",
+      "overrides": {
+        "name": "qwen3_4b_base_title512_lora_lr5em5_seed42",
+        "model_name": "Qwen/Qwen3-4B-Base",
+        "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+        "seed": 42,
+        "max_length": 512,
+        "pooling": "last_valid_attention_mask",
+        "rank": 16,
+        "alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_learning_rate": 5e-05,
+        "head_learning_rate": 0.001,
+        "pos_weight_cap": 10.0,
+        "epochs": 4,
+        "learning_rate": 5e-05
+      }
+    },
+    "lora8b_training__lr1em4_seed123_epochs3_schedule4": {
+      "family": "qwen",
+      "overrides": {
+        "name": "qwen3_8b_base_title512_lora_lr1em4_seed123_epochs3_schedule4",
+        "model_name": "Qwen/Qwen3-8B-Base",
+        "revision": "49e3418fbbbca6ecbdf9608b4d22e5a407081db4",
+        "seed": 123,
+        "max_length": 512,
+        "pooling": "last_valid_attention_mask",
+        "rank": 16,
+        "alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_learning_rate": 0.0001,
+        "head_learning_rate": 0.001,
+        "pos_weight_cap": 10.0,
+        "epochs": 3,
+        "learning_rate": 0.0001,
+        "scheduler_epochs": 4
+      }
+    },
+    "lora8b_training__lr1em4_seed42_epochs3_schedule4": {
+      "family": "qwen",
+      "overrides": {
+        "name": "qwen3_8b_base_title512_lora_lr1em4_seed42_epochs3_schedule4",
+        "model_name": "Qwen/Qwen3-8B-Base",
+        "revision": "49e3418fbbbca6ecbdf9608b4d22e5a407081db4",
+        "seed": 42,
+        "max_length": 512,
+        "pooling": "last_valid_attention_mask",
+        "rank": 16,
+        "alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_learning_rate": 0.0001,
+        "head_learning_rate": 0.001,
+        "pos_weight_cap": 10.0,
+        "epochs": 3,
+        "learning_rate": 0.0001,
+        "scheduler_epochs": 4
+      }
+    },
+    "lora_final__cap5_seed123_epochs3_schedule4": {
+      "family": "qwen",
+      "overrides": {
+        "name": "qwen3_4b_base_title512_lora_lr1em4_cap5_seed123_epochs3_schedule4",
+        "model_name": "Qwen/Qwen3-4B-Base",
+        "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+        "seed": 123,
+        "max_length": 512,
+        "pooling": "last_valid_attention_mask",
+        "rank": 16,
+        "alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_learning_rate": 0.0001,
+        "head_learning_rate": 0.001,
+        "pos_weight_cap": 5,
+        "epochs": 3,
+        "learning_rate": 0.0001,
+        "scheduler_epochs": 4
+      }
+    },
+    "lora_final__cap5_seed42_epochs3_schedule4": {
+      "family": "qwen",
+      "overrides": {
+        "name": "qwen3_4b_base_title512_lora_lr1em4_cap5_seed42_epochs3_schedule4",
+        "model_name": "Qwen/Qwen3-4B-Base",
+        "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+        "seed": 42,
+        "max_length": 512,
+        "pooling": "last_valid_attention_mask",
+        "rank": 16,
+        "alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_learning_rate": 0.0001,
+        "head_learning_rate": 0.001,
+        "pos_weight_cap": 5,
+        "epochs": 3,
+        "learning_rate": 0.0001,
+        "scheduler_epochs": 4
+      }
+    },
+    "lora_final__drop010_seed123_epochs3_schedule4": {
+      "family": "qwen",
+      "overrides": {
+        "name": "qwen3_4b_base_title512_lora_lr1em4_drop010_seed123_epochs3_schedule4",
+        "model_name": "Qwen/Qwen3-4B-Base",
+        "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+        "seed": 123,
+        "max_length": 512,
+        "pooling": "last_valid_attention_mask",
+        "rank": 16,
+        "alpha": 32,
+        "lora_dropout": 0.1,
+        "lora_learning_rate": 0.0001,
+        "head_learning_rate": 0.001,
+        "pos_weight_cap": 10.0,
+        "epochs": 3,
+        "learning_rate": 0.0001,
+        "scheduler_epochs": 4
+      }
+    },
+    "lora_final__drop010_seed42_epochs3_schedule4": {
+      "family": "qwen",
+      "overrides": {
+        "name": "qwen3_4b_base_title512_lora_lr1em4_drop010_seed42_epochs3_schedule4",
+        "model_name": "Qwen/Qwen3-4B-Base",
+        "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+        "seed": 42,
+        "max_length": 512,
+        "pooling": "last_valid_attention_mask",
+        "rank": 16,
+        "alpha": 32,
+        "lora_dropout": 0.1,
+        "lora_learning_rate": 0.0001,
+        "head_learning_rate": 0.001,
+        "pos_weight_cap": 10.0,
+        "epochs": 3,
+        "learning_rate": 0.0001,
+        "scheduler_epochs": 4
+      }
+    },
+    "lora_final__head3em4_seed123_epochs3_schedule4": {
+      "family": "qwen",
+      "overrides": {
+        "name": "qwen3_4b_base_title512_lora_lr1em4_head3em4_seed123_epochs3_schedule4",
+        "model_name": "Qwen/Qwen3-4B-Base",
+        "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+        "seed": 123,
+        "max_length": 512,
+        "pooling": "last_valid_attention_mask",
+        "rank": 16,
+        "alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_learning_rate": 0.0001,
+        "head_learning_rate": 0.0003,
+        "pos_weight_cap": 10.0,
+        "epochs": 3,
+        "learning_rate": 0.0001,
+        "scheduler_epochs": 4
+      }
+    },
+    "lora_final__head3em4_seed42_epochs3_schedule4": {
+      "family": "qwen",
+      "overrides": {
+        "name": "qwen3_4b_base_title512_lora_lr1em4_head3em4_seed42_epochs3_schedule4",
+        "model_name": "Qwen/Qwen3-4B-Base",
+        "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+        "seed": 42,
+        "max_length": 512,
+        "pooling": "last_valid_attention_mask",
+        "rank": 16,
+        "alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_learning_rate": 0.0001,
+        "head_learning_rate": 0.0003,
+        "pos_weight_cap": 10.0,
+        "epochs": 3,
+        "learning_rate": 0.0001,
+        "scheduler_epochs": 4
+      }
+    },
+    "lora_next__4b_lora2em4_seed123": {
+      "family": "qwen",
+      "overrides": {
+        "name": "next_4b_lora2em4_seed123_epochs3_schedule4",
+        "model_name": "Qwen/Qwen3-4B-Base",
+        "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+        "seed": 123,
+        "max_length": 512,
+        "pooling": "last_valid_attention_mask",
+        "rank": 16,
+        "alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_learning_rate": 0.0002,
+        "head_learning_rate": 0.0003,
+        "pos_weight_cap": 10.0,
+        "epochs": 3,
+        "learning_rate": 0.0002,
+        "scheduler_epochs": 4,
+        "study_id": "lora_next_v1",
+        "variant": "4b_lora2em4"
+      }
+    },
+    "lora_next__4b_lora2em4_seed42": {
+      "family": "qwen",
+      "overrides": {
+        "name": "next_4b_lora2em4_seed42_epochs3_schedule4",
+        "model_name": "Qwen/Qwen3-4B-Base",
+        "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+        "seed": 42,
+        "max_length": 512,
+        "pooling": "last_valid_attention_mask",
+        "rank": 16,
+        "alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_learning_rate": 0.0002,
+        "head_learning_rate": 0.0003,
+        "pos_weight_cap": 10.0,
+        "epochs": 3,
+        "learning_rate": 0.0002,
+        "scheduler_epochs": 4,
+        "study_id": "lora_next_v1",
+        "variant": "4b_lora2em4"
+      }
+    },
+    "lora_next__4b_mean_seed123": {
+      "family": "qwen",
+      "overrides": {
+        "name": "next_4b_mean_seed123_epochs3_schedule4",
+        "model_name": "Qwen/Qwen3-4B-Base",
+        "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+        "seed": 123,
+        "max_length": 512,
+        "pooling": "masked_mean_last_hidden",
+        "rank": 16,
+        "alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_learning_rate": 0.0001,
+        "head_learning_rate": 0.0003,
+        "pos_weight_cap": 10.0,
+        "epochs": 3,
+        "learning_rate": 0.0001,
+        "scheduler_epochs": 4,
+        "study_id": "lora_next_v1",
+        "variant": "4b_mean"
+      }
+    },
+    "lora_next__4b_mean_seed42": {
+      "family": "qwen",
+      "overrides": {
+        "name": "next_4b_mean_seed42_epochs3_schedule4",
+        "model_name": "Qwen/Qwen3-4B-Base",
+        "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+        "seed": 42,
+        "max_length": 512,
+        "pooling": "masked_mean_last_hidden",
+        "rank": 16,
+        "alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_learning_rate": 0.0001,
+        "head_learning_rate": 0.0003,
+        "pos_weight_cap": 10.0,
+        "epochs": 3,
+        "learning_rate": 0.0001,
+        "scheduler_epochs": 4,
+        "study_id": "lora_next_v1",
+        "variant": "4b_mean"
+      }
+    },
+    "lora_next__4b_rank32_seed123": {
+      "family": "qwen",
+      "overrides": {
+        "name": "next_4b_rank32_seed123_epochs3_schedule4",
+        "model_name": "Qwen/Qwen3-4B-Base",
+        "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+        "seed": 123,
+        "max_length": 512,
+        "pooling": "last_valid_attention_mask",
+        "rank": 32,
+        "alpha": 64,
+        "lora_dropout": 0.05,
+        "lora_learning_rate": 0.0001,
+        "head_learning_rate": 0.0003,
+        "pos_weight_cap": 10.0,
+        "epochs": 3,
+        "learning_rate": 0.0001,
+        "scheduler_epochs": 4,
+        "study_id": "lora_next_v1",
+        "variant": "4b_rank32"
+      }
+    },
+    "lora_next__4b_rank32_seed42": {
+      "family": "qwen",
+      "overrides": {
+        "name": "next_4b_rank32_seed42_epochs3_schedule4",
+        "model_name": "Qwen/Qwen3-4B-Base",
+        "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+        "seed": 42,
+        "max_length": 512,
+        "pooling": "last_valid_attention_mask",
+        "rank": 32,
+        "alpha": 64,
+        "lora_dropout": 0.05,
+        "lora_learning_rate": 0.0001,
+        "head_learning_rate": 0.0003,
+        "pos_weight_cap": 10.0,
+        "epochs": 3,
+        "learning_rate": 0.0001,
+        "scheduler_epochs": 4,
+        "study_id": "lora_next_v1",
+        "variant": "4b_rank32"
+      }
+    },
+    "lora_next__8b_head3em4_seed123": {
+      "family": "qwen",
+      "overrides": {
+        "name": "next_8b_head3em4_seed123_epochs3_schedule4",
+        "model_name": "Qwen/Qwen3-8B-Base",
+        "revision": "49e3418fbbbca6ecbdf9608b4d22e5a407081db4",
+        "seed": 123,
+        "max_length": 512,
+        "pooling": "last_valid_attention_mask",
+        "rank": 16,
+        "alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_learning_rate": 0.0001,
+        "head_learning_rate": 0.0003,
+        "pos_weight_cap": 10.0,
+        "epochs": 3,
+        "learning_rate": 0.0001,
+        "scheduler_epochs": 4,
+        "study_id": "lora_next_v1",
+        "variant": "8b_head3em4"
+      }
+    },
+    "lora_next__8b_head3em4_seed42": {
+      "family": "qwen",
+      "overrides": {
+        "name": "next_8b_head3em4_seed42_epochs3_schedule4",
+        "model_name": "Qwen/Qwen3-8B-Base",
+        "revision": "49e3418fbbbca6ecbdf9608b4d22e5a407081db4",
+        "seed": 42,
+        "max_length": 512,
+        "pooling": "last_valid_attention_mask",
+        "rank": 16,
+        "alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_learning_rate": 0.0001,
+        "head_learning_rate": 0.0003,
+        "pos_weight_cap": 10.0,
+        "epochs": 3,
+        "learning_rate": 0.0001,
+        "scheduler_epochs": 4,
+        "study_id": "lora_next_v1",
+        "variant": "8b_head3em4"
+      }
+    },
+    "lora_priority__descriptions_seed123": {
+      "family": "qwen",
+      "overrides": {
+        "name": "priority_descriptions_seed123_epochs3_schedule4",
+        "model_name": "Qwen/Qwen3-4B-Base",
+        "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+        "seed": 123,
+        "max_length": 1024,
+        "pooling": "last_valid_attention_mask",
+        "rank": 16,
+        "alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_learning_rate": 0.0001,
+        "head_learning_rate": 0.0003,
+        "pos_weight_cap": 10.0,
+        "epochs": 3,
+        "learning_rate": 0.0001,
+        "scheduler_epochs": 4,
+        "input_format": "category_guide_v1",
+        "study_id": "lora_priority_v1",
+        "variant": "descriptions",
+        "article_max_length": 512
+      }
+    },
+    "lora_priority__descriptions_seed42": {
+      "family": "qwen",
+      "overrides": {
+        "name": "priority_descriptions_seed42_epochs3_schedule4",
+        "model_name": "Qwen/Qwen3-4B-Base",
+        "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+        "seed": 42,
+        "max_length": 1024,
+        "pooling": "last_valid_attention_mask",
+        "rank": 16,
+        "alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_learning_rate": 0.0001,
+        "head_learning_rate": 0.0003,
+        "pos_weight_cap": 10.0,
+        "epochs": 3,
+        "learning_rate": 0.0001,
+        "scheduler_epochs": 4,
+        "input_format": "category_guide_v1",
+        "study_id": "lora_priority_v1",
+        "variant": "descriptions",
+        "article_max_length": 512
+      }
+    },
+    "lora_priority__label_attention_seed123": {
+      "family": "qwen",
+      "overrides": {
+        "name": "priority_label_attention_seed123_epochs3_schedule4",
+        "model_name": "Qwen/Qwen3-4B-Base",
+        "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+        "seed": 123,
+        "max_length": 512,
+        "pooling": "label_wise_attention",
+        "rank": 16,
+        "alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_learning_rate": 0.0001,
+        "head_learning_rate": 0.0003,
+        "pos_weight_cap": 10.0,
+        "epochs": 3,
+        "learning_rate": 0.0001,
+        "scheduler_epochs": 4,
+        "input_format": "plain_title_abstract",
+        "study_id": "lora_priority_v1",
+        "variant": "label_attention",
+        "article_max_length": 512
+      }
+    },
+    "lora_priority__label_attention_seed42": {
+      "family": "qwen",
+      "overrides": {
+        "name": "priority_label_attention_seed42_epochs3_schedule4",
+        "model_name": "Qwen/Qwen3-4B-Base",
+        "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+        "seed": 42,
+        "max_length": 512,
+        "pooling": "label_wise_attention",
+        "rank": 16,
+        "alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_learning_rate": 0.0001,
+        "head_learning_rate": 0.0003,
+        "pos_weight_cap": 10.0,
+        "epochs": 3,
+        "learning_rate": 0.0001,
+        "scheduler_epochs": 4,
+        "input_format": "plain_title_abstract",
+        "study_id": "lora_priority_v1",
+        "variant": "label_attention",
+        "article_max_length": 512
+      }
+    },
+    "roberta_abstract_128": {
+      "family": "encoders",
+      "overrides": {
+        "name": "roberta_abstract_128_seed42",
+        "model_name": "FacebookAI/roberta-base",
+        "text_mode": "abstract",
+        "max_length": 128,
+        "learning_rate": 5e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2
+      }
+    },
+    "roberta_abstract_512": {
+      "family": "encoders",
+      "overrides": {
+        "name": "roberta_abstract_512_seed42",
+        "model_name": "FacebookAI/roberta-base",
+        "text_mode": "abstract",
+        "max_length": 512,
+        "learning_rate": 5e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2
+      }
+    },
+    "roberta_title_abstract_512": {
+      "family": "encoders",
+      "overrides": {
+        "name": "roberta_title_abstract_512_seed42",
+        "model_name": "FacebookAI/roberta-base",
+        "text_mode": "title_abstract",
+        "max_length": 512,
+        "learning_rate": 5e-05,
+        "epochs": 8,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2
+      }
+    },
+    "qwen14b": {
+      "family": "qwen",
+      "overrides": {
+        "name": "qwen3_14b_title512_lora_lr1em4_head3em4_seed42_epochs3_schedule4",
+        "study_id": "qwen14b_final_v1",
+        "model_name": "Qwen/Qwen3-14B",
+        "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+        "seed": 42,
+        "max_length": 512,
+        "pooling": "last_valid_attention_mask",
+        "rank": 16,
+        "alpha": 32,
+        "lora_dropout": 0.05,
+        "learning_rate": 0.0001,
+        "lora_learning_rate": 0.0001,
+        "head_learning_rate": 0.0003,
+        "pos_weight_cap": 10.0,
+        "micro_batch_size": 2,
+        "gradient_accumulation_steps": 16,
+        "eval_batch_size": 2,
+        "epochs": 3,
+        "scheduler_epochs": 4,
+        "checkpoint_stage": "pretraining_and_posttraining; comparison changes checkpoint stage as well as size"
+      }
+    }
+  },
+  "aliases": {
+    "scibert_reference": "search__scibert_title512_lr2em5_weighted_bce_seed42",
+    "qwen4b_final_seed42": "lora_final__head3em4_seed42_epochs3_schedule4",
+    "qwen4b_final_seed123": "lora_final__head3em4_seed123_epochs3_schedule4",
+    "qwen8b_best": "lora_next__8b_head3em4_seed123",
+    "qwen8b_original_seed42": "lora8b_training__lr1em4_seed42_epochs3_schedule4",
+    "qwen8b_original_seed123": "lora8b_training__lr1em4_seed123_epochs3_schedule4",
+    "qwen14b_final": "qwen14b"
+  }
+}

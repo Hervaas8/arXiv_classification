@@ -1,0 +1,16 @@
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Mejores individuos de Qwen y ensemble seleccionado.}
+\label{tab:qwenmodelos}
+\begin{tabular}{lrrr}
+\toprule
+Configuración & Semilla & F1 validación & F1 cruzado \\
+\midrule
+4B individual; cabeza $10^{-3}$ & 42 & \num{0.4104} & \num{0.3959} \\
+8B individual; cabeza $3\times10^{-4}$ & 123 & \num{0.4139} & \num{0.3939} \\
+Ensemble 4B + 8B & 42 y 123 & \num{0.4212} & \num{0.4025} \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}\begin{minipage}{.97\linewidth}\footnotesize Los dos individuos son los mejores de cada tamaño entre los ensayos incluidos. No son los miembros exactos del ensemble: este combina 4B con cabeza LR $3	imes10^{-4}$ y 8B con cabeza LR $10^{-3}$, con dos semillas por tamaño.\end{minipage}
+\end{table}

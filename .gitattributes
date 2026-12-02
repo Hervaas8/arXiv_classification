@@ -1,0 +1,17 @@
+* text=auto
+*.py text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.tex text eol=lf
+*.bib text eol=lf
+*.yml text eol=lf
+*.csv text eol=lf
+*.ipynb text eol=lf
+*.pdf binary
+*.png binary
+*.svg text eol=lf
+*.txt text eol=lf
+*.sha256 text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+.latexmkrc text eol=lf

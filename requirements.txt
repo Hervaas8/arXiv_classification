@@ -1,0 +1,15 @@
+# Original training target: Python 3.11. Install a CUDA-compatible PyTorch build.
+# Other dependency versions were not locked in the source ZIP.
+torch
+transformers==4.57.1
+peft==0.17.1
+datasets
+accelerate
+huggingface-hub
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+iterative-stratification==0.1.9
+sentencepiece

@@ -1,0 +1,5 @@
+# CPU checks and inspection of the supplied report; no model downloads.
+numpy
+pandas
+scikit-learn
+pypdf

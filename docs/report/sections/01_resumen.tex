@@ -1,0 +1,9 @@
+\section*{Resumen}
+\addcontentsline{toc}{section}{Resumen}
+La clasificación temática de publicaciones científicas es una tarea multietiqueta: un mismo artículo puede pertenecer simultáneamente a distintas categorías. Este trabajo aborda la asignación de 28 categorías de arXiv utilizando un conjunto de \num{43555} registros etiquetados y un test oficial de \num{4885} artículos. La investigación se organiza en dos líneas: modelos clásicos de clasificación de textos y modelos basados en Transformers. La memoria desarrolla por separado los protocolos de ambas aproximaciones; el estudio de Transformers constituye el foco de esta contribución.
+
+La experimentación con Transformers incluye un análisis de duplicados, una partición estratificada por grupos, el estudio de la longitud de las entradas y la comparación de encoders generales y científicos. Posteriormente se adaptan modelos Qwen mediante LoRA y se estudian el ajuste de umbrales, la combinación de semillas y la complementariedad entre tamaños. Se utiliza F1 macro como criterio principal y se distinguen los resultados de validación, holdout y test oficial.
+
+SciBERT alcanza un F1 macro medio de \num{0.3679} en la comparación controlada de dos semillas. El ensemble seleccionado de Qwen 4B y 8B obtiene \num{0.4212} en validación y \num{0.4134} en holdout, entrenando sus miembros únicamente con train. Tras reentrenar la receta con los \num{32584} registros exactos únicos del conjunto etiquetado completo, la evaluación oficial alcanza \num{0.244} con los umbrales ajustados heredados. La diferencia entre los resultados internos y externos motiva un análisis de las limitaciones del protocolo y de los cambios observables en el vocabulario del test.
+
+\noindent\textbf{Palabras clave:} clasificación multietiqueta; artículos científicos; SciBERT; Qwen; LoRA; ajuste de umbrales; cambio de distribución.

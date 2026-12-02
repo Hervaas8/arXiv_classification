@@ -1,0 +1,17 @@
+\FloatBarrier
+\clearpage
+\section{Conclusiones y trabajo futuro}
+\label{sec:conclusiones}
+La experimentación muestra la importancia de estudiar conjuntamente la preparación de datos, la representación del documento, el entrenamiento y la regla de decisión. En la línea de Transformers, el control de grupos evita repartir coincidencias de título o resumen entre particiones. El análisis de longitud justifica conservar título y resumen con un presupuesto de 512 tokens en las configuraciones principales, reduciendo el truncamiento respecto a la referencia de 128 tokens.
+
+SciBERT obtiene la mejor media entre los encoders comparados bajo la política común. Las variantes de pooling, pérdida y adaptación adicional estudiadas no ofrecen una mejora consistente sobre su receta de referencia. Estos resultados delimitan el comportamiento de las configuraciones ensayadas y no establecen una jerarquía universal entre arquitecturas.
+
+La adaptación de Qwen mediante LoRA permite entrenar clasificadores de mayor tamaño dentro de los recursos disponibles. El ensemble seleccionado de 4B y 8B combina semillas y recetas complementarias y constituye la solución con mejor resultado oficial entre las entregas recogidas: \num{0.244} tras reentrenar con todos los datos etiquetados y mantener los umbrales ajustados en la fase de desarrollo. La prueba de 14B no mejora de forma consistente la referencia, lo que indica que aumentar el tamaño no basta para garantizar una ganancia en esta tarea.
+
+La distancia entre las métricas internas y las del test pone de manifiesto los límites de una partición aleatoria de una colección que no representa completamente la distribución externa. El análisis léxico aporta evidencia de diferencias de contenido, pero no identifica por sí solo la causa de los errores. El ajuste de umbrales también requiere cautela al trasladarse a modelos reentrenados o a artículos de otra distribución.
+
+Como trabajo futuro, se propone fijar una evaluación deduplicada desde el inicio, ampliar el número de semillas de las comparaciones finales y utilizar una partición temporal cuando se disponga de fechas fiables. Un conjunto reciente e independiente con etiquetas permitiría estudiar la calibración y las categorías minoritarias bajo condiciones más próximas al test. La integración con la línea clásica debe basarse en predicciones obtenidas con una procedencia compatible y evaluaciones claramente identificadas.
+
+% Al integrar la contribución del compañero, añadir aquí sus conclusiones
+% metodológicas y la comparación conjunta, evitando comparar directamente
+% un resultado de CV con otro de validación fija como si fueran equivalentes.

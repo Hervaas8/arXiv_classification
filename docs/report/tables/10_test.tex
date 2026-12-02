@@ -1,0 +1,17 @@
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Resultados oficiales de las entregas comunicados por los autores.}
+\label{tab:test}
+\begin{tabular}{lr}
+\toprule
+Sistema enviado & F1 macro en test \\
+\midrule
+TF-IDF + regresión logística + umbrales & \num{0.191} \\
+SciBERT + kNN & \num{0.172} \\
+Qwen 4B + 8B (train) & \num{0.238} \\
+Qwen 4B + 8B (todos los datos) & \num{0.244} \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}\begin{minipage}{.97\linewidth}\footnotesize Las puntuaciones se transcriben de la evaluación oficial comunicada por los autores. El 0,244 corresponde al reentrenamiento con todos los datos y umbrales ajustados heredados; el 0,172 corresponde a SciBERT con kNN. Las etiquetas del test no están disponibles para el equipo.\end{minipage}
+\end{table}

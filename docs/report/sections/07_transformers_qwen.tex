@@ -1,0 +1,66 @@
+\subsection{Adaptación de Qwen mediante LoRA}
+\label{sec:qwen}
+La segunda etapa explora modelos Qwen3 de 4B y 8B parámetros, tomando sus checkpoints Base como punto de partida~\citep{yang2025qwen3}. Se emplean como clasificadores supervisados: el modelo produce una representación del artículo y una cabeza genera los 28 logits. No se solicita al modelo que redacte las categorías mediante generación de texto.
+
+LoRA mantiene congelada la matriz preentrenada $W_0$ e incorpora una actualización de rango reducido~\citep{hu2022lora}:
+\begin{equation}
+ Wh=W_0h+\frac{\alpha}{r}BAh,
+ \qquad A\in\mathbb{R}^{r\times d_{\mathrm{in}}},\quad B\in\mathbb{R}^{d_{\mathrm{out}}\times r}.
+\end{equation}
+La receta de referencia utiliza rango $r=16$, escala $\alpha=32$ y dropout de 0,05. Se adaptan las proyecciones de atención $q,k,v,o$ y las proyecciones gate, up y down del MLP. La cabeza se entrena junto con los adaptadores. La figura~\ref{fig:lora} ilustra una proyección adaptada; no representa la arquitectura completa.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=.97\linewidth]{07_lora.pdf}
+\caption{Esquema de una actualización LoRA. La rama de pesos preentrenados permanece congelada y la rama de bajo rango se ajusta con la tarea supervisada. En el clasificador se entrena además la cabeza de 28 salidas. Elaboración propia.}
+\label{fig:lora}
+\end{figure}
+
+\subsubsection{Representación y comprobaciones de implementación}
+Se extrae el estado oculto del último token válido utilizando explícitamente la máscara de atención. Esta operación evita confundir el último token de contenido con el padding. Se fija el relleno a la derecha, el token de padding y una longitud máxima de 512 tokens. Como alternativa se explora el promedio de estados válidos, sin sustituir la receta principal.
+
+El backbone se ejecuta en bfloat16, mientras que la cabeza y la pérdida se calculan en FP32. Se utiliza gradient checkpointing y acumulación hasta un batch efectivo de 32. Las pruebas técnicas comprueban el paso hacia delante, la propagación de gradientes a los parámetros adaptados, el guardado conjunto de adaptadores y cabeza y la coincidencia de predicciones tras recargar. Estas comprobaciones verifican la implementación y no constituyen una evaluación de calidad del clasificador.
+
+\subsubsection{Tasas de aprendizaje, épocas y semillas}
+La cabeza se inicializa para la tarea y utiliza una tasa de aprendizaje distinta de la de LoRA. La primera tanda compara $5\times10^{-5}$ y $10^{-4}$ en los adaptadores, con LR de cabeza $10^{-3}$, cuatro épocas y semillas 42 y 123. La tabla~\ref{tab:qwenlr} muestra una mayor media de validación para $10^{-4}$, aunque la media del diagnóstico cruzado de umbrales es muy similar entre las dos tasas.
+
+\input{tables/05_qwen_lr}
+
+Las tandas posteriores estudian una cabeza con LR $3\times10^{-4}$, rango 32, dropout de 0,10, límite de ponderación de cinco, pooling medio y LR LoRA de $2\times10^{-4}$. Se exploran además una entrada con descripciones de categorías y una cabeza de atención por etiqueta. Estas variantes permiten comprobar hipótesis concretas, pero no ofrecen una mejora general y consistente que sustituya a la receta seleccionada.
+
+En varias tandas se ejecutan tres épocas manteniendo un calendario lineal con horizonte de cuatro. Esta distinción es relevante: reducir el número de épocas ejecutadas no implica comprimir el decaimiento a tres. El checkpoint se elige por F1 macro a 0,5, y los umbrales se ajustan posteriormente con la política de la sección~\ref{sec:umbrales}.
+
+\subsubsection{Resultados individuales y complementariedad}
+La tabla~\ref{tab:qwenmodelos} y la figura~\ref{fig:qwen} reúnen los mejores individuos de 4B y 8B de los ensayos considerados, junto con el ensemble finalmente seleccionado. El mejor 4B individual obtiene \num{0.4104}, y el mejor 8B, \num{0.4139}. Sus diferencias no establecen una ventaja universal de un tamaño: dependen también de la semilla y de la tasa de aprendizaje de la cabeza.
+
+\input{tables/06_qwen_modelos}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=.97\linewidth]{08_qwen.pdf}
+\caption{Mejores individuos Qwen de 4B y 8B y ensemble seleccionado, evaluados en la misma validación. El ensemble combina cuatro miembros con una receta distinta de la pareja de mejores individuos mostrada; su composición se detalla en la sección~\ref{sec:ensemble}.}
+\label{fig:qwen}
+\end{figure}
+
+\subsection{Ensemble de semillas y tamaños}
+\label{sec:ensemble}
+La combinación se realiza promediando puntuaciones antes de aplicar los umbrales. Para $M$ miembros, se calcula $\bar p_{ic}=\sum_{m=1}^{M}\lambda_m p_{ic}^{(m)}$, con pesos no negativos que suman uno. La política común se aplica de nuevo sobre las puntuaciones combinadas de validación; no se promedian las decisiones binarias ni los umbrales individuales.
+
+El ensemble seleccionado contiene cuatro miembros equiponderados: Qwen 4B con LR de cabeza $3\times10^{-4}$ y semillas 42 y 123, y Qwen 8B con LR de cabeza $10^{-3}$ y las mismas semillas. Los cuatro emplean LR LoRA $10^{-4}$. Obtiene \num{0.4212} en validación, \num{0.4025} en el diagnóstico cruzado de umbrales y \num{0.4134} en holdout con entrenamiento únicamente en train.
+
+Su selección no implica que domine todos los diagnósticos. Por ejemplo, el ensemble de las referencias originales de 4B y 8B alcanza \num{0.4194} en validación y \num{0.4101} en el diagnóstico cruzado. La búsqueda entre recetas y semillas introduce incertidumbre y hace aconsejable interpretar las diferencias pequeñas con cautela.
+
+La tabla~\ref{tab:umbrales} muestra que, para las mismas puntuaciones del ensemble seleccionado, el umbral 0,5 alcanza \num{0.3758} de F1 macro, mientras que la regla ajustada alcanza \num{0.4212}. La comprobación cruzada conserva parte de esa mejora, con \num{0.4025}. Al mismo tiempo, la accuracy exacta disminuye respecto a 0,5. El ajuste persigue F1 macro y puede favorecer decisiones distintas de las que maximizan la coincidencia exacta.
+
+\input{tables/04_umbrales}
+
+\subsection{Exploración de Qwen 14B}
+Se realiza una prueba final con Qwen3-14B, una semilla y tres épocas, manteniendo el horizonte de cuatro. Se selecciona el checkpoint de la segunda época. El modelo alcanza \num{0.4026} en validación y \num{0.3985} en el diagnóstico cruzado. La mezcla al 50\,\% con el ensemble de referencia mejora ligeramente este último diagnóstico, pero reduce el F1 de validación de \num{0.4212} a \num{0.4136}. No aporta una mejora consistente que justifique sustituir la solución fijada.
+
+\input{tables/07_qwen14b}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=.98\linewidth]{09_qwen14b_curvas.pdf}
+\caption{Evolución de Qwen 14B. La pérdida de entrenamiento continúa descendiendo, mientras que la pérdida de validación y el F1 a umbral fijo empeoran en la tercera época. La selección se realiza en la época 2; los umbrales ajustados se aplican después.}
+\label{fig:qwen14curves}
+\end{figure}
+
+La ejecución ocupa aproximadamente cuatro horas y veintidós minutos, con un pico de memoria asignada de unos 28\,GiB. La tercera época muestra una divergencia entre mejora en entrenamiento y deterioro en validación, compatible con sobreajuste en esta trayectoria. Además, el checkpoint 14B tiene postentrenamiento, mientras que las referencias de 4B y 8B son Base. La prueba no permite aislar el efecto causal del número de parámetros.

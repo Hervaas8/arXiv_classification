@@ -1,0 +1,70 @@
+\section{Soporte de categorías y umbrales congelados}
+\label{app:soportes}
+La tabla~\ref{tab:categorias} recoge los soportes de las 28 categorías y los umbrales de la receta Qwen original. Se incluyen como información de reproducibilidad: no son valores universales para cualquier Qwen ni han sido ajustados con las etiquetas del test.
+\input{tables/11_categorias}
+\FloatBarrier
+
+\clearpage
+\section{Detalle de las ablaciones y rendimiento por categoría}
+La tabla~\ref{tab:ablationall} compara las mismas semillas 42 y 123. Se promedian los F1 individuales; estas medias no equivalen al resultado de un ensemble de sus predicciones.
+\input{tables/12_ablaciones_completas}
+\FloatBarrier
+
+\begin{figure}[H]
+\centering\includegraphics[width=.94\linewidth]{11_por_categoria.pdf}
+\caption{Soporte y F1 por categoría del SciBERT de referencia. Los F1 son medias de las semillas 42 y 123. El soporte corresponde a las filas originales de validación; el eje de soporte es logarítmico. Las diferencias entre categorías impiden interpretar el F1 macro como un rendimiento uniforme sobre todos los temas.}
+\label{fig:porclase}
+\end{figure}
+\FloatBarrier
+
+\clearpage
+\section{Detalles de decisión y reproducibilidad}
+La rejilla de umbrales contiene $\{0{,}001,0{,}003,0{,}005,0{,}01,0{,}02\}$, los valores entre $0{,}025$ y $0{,}975$ con paso $0{,}005$, y $\{0{,}99,0{,}995\}$. Se eliminan duplicados numéricos. La comparación utiliza $p\geq t$, soporte mínimo de diez positivos y negativos, y suavizado local de 0,5. El umbral global maximiza F1 macro; cada umbral local maximiza el F1 de su categoría antes del suavizado.
+
+La partición se conserva en un manifiesto con huella del dataset, orden de etiquetas y filas asignadas. Los experimentos guardan configuración, semilla, evolución y checkpoint elegido, junto con las predicciones necesarias para recalcular métricas. Los controles de recarga son especialmente relevantes en LoRA, porque conservar únicamente el adaptador sin la cabeza produciría un clasificador diferente.
+
+El proyecto de esta memoria incorpora CSV agregados para regenerar tablas y figuras, sus scripts y un registro de fuentes con hashes. La compilación del documento no requiere el dataset completo, las probabilidades individuales ni los pesos de los modelos. Los resultados oficiales se identifican como datos comunicados por los autores y no como métricas recalculadas localmente.
+
+\begin{table}[H]
+\centering\small
+\caption{Condiciones de referencia de las principales familias.}
+\label{tab:recetas}
+\begin{tabularx}{\linewidth}{lXX}
+\toprule
+Propiedad & Encoders de referencia & Qwen con LoRA\\
+\midrule
+Entrada & Título y resumen & Título y resumen\\
+Longitud máxima & 512 tokens & 512 tokens\\
+Batch efectivo & 32 & 32\\
+Optimizador & AdamW & AdamW\\
+Weight decay & 0,01 & 0,01\\
+Warmup & 10\,\% & 10\,\%\\
+Pérdida principal & BCE ponderada; límite 10 & BCE ponderada; límite 10\\
+Selección estándar & F1 macro a 0,5 & F1 macro a 0,5\\
+Umbrales finales & Política global--local suavizada & Misma política, ajustada por candidato\\
+Presupuesto & Máximo 8 épocas; paciencia 2 & 4 épocas iniciales; tandas de 3 con horizonte 4\\
+Parámetros ajustados & Modelo y cabeza & Adaptadores y cabeza\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Identificadores de los checkpoints utilizados.}
+\label{tab:identificadores}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+Familia & Identificador\\
+\midrule
+RoBERTa & \archivo{FacebookAI/roberta-base}\\
+DeBERTa-v3 & \archivo{microsoft/deberta-v3-base}\\
+ModernBERT & \archivo{answerdotai/ModernBERT-base}\\
+SciBERT & \archivo{allenai/scibert_scivocab_uncased}\\
+SPECTER2 & \archivo{allenai/specter2_base}\\
+Qwen 4B & \archivo{Qwen/Qwen3-4B-Base}\\
+Qwen 8B & \archivo{Qwen/Qwen3-8B-Base}\\
+Qwen 14B & \archivo{Qwen/Qwen3-14B}\\
+GLiClass & \archivo{knowledgator/gliclass-v4-9b}\\
+\bottomrule
+\end{tabularx}
+\end{table}

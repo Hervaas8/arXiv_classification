@@ -1,0 +1,56 @@
+\section{Descripción de la tarea y de los datos}
+\label{sec:datos}
+\subsection{Formulación multietiqueta}
+Sea $x_i$ el texto de un artículo e $\mathbf{y}_i\in\{0,1\}^{28}$ su vector de etiquetas. El valor $y_{ic}=1$ indica que el artículo $i$ pertenece a la categoría $c$. El sistema debe estimar un vector de puntuaciones y aplicar una regla de decisión para obtener $\hat{\mathbf{y}}_i$. Las categorías no son mutuamente excluyentes; por ejemplo, un trabajo puede pertenecer simultáneamente a \archivo{cs.CV} y \archivo{cs.LG}.
+
+El conjunto proporcionado contiene \num{43555} registros etiquetados con tres columnas: \archivo{titles}, \archivo{summaries} y \archivo{terms}. La última almacena la lista de categorías asociadas a cada artículo. El test contiene \num{4885} artículos sin sus etiquetas y añade la columna \archivo{keywords}. El vocabulario objetivo se limita a 28 categorías de informática, ingeniería eléctrica, matemáticas, estadística y física. El número de registros originales no debe interpretarse como el número de artículos únicos, debido a las repeticiones existentes.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Campos disponibles en los conjuntos proporcionados.}
+\label{tab:campos}
+\begin{tabularx}{\linewidth}{lXX}
+\toprule
+Campo & Contenido & Disponibilidad\\
+\midrule
+\archivo{titles} & Título del artículo & Datos etiquetados y test\\
+\archivo{summaries} & Resumen o abstract & Datos etiquetados y test\\
+\archivo{terms} & Lista de categorías objetivo & Solo datos etiquetados\\
+\archivo{keywords} & Palabras o expresiones temáticas & Solo test\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Métricas de evaluación}
+Se emplean las métricas indicadas en el enunciado: accuracy de coincidencia exacta, precisión macro, exhaustividad macro, F1 macro y Hamming loss. El criterio principal de selección experimental es F1 macro, calculado como la media del F1 de las 28 categorías:
+\begin{equation}
+ F_{1,\mathrm{macro}}=\frac{1}{28}\sum_{c=1}^{28}\frac{2\,TP_c}{2\,TP_c+FP_c+FN_c}.
+\end{equation}
+Cuando el denominador es cero, se asigna cero a la contribución correspondiente, siguiendo la configuración \archivo{zero_division=0}. La precisión y la exhaustividad macro también se calculan por categoría antes de promediar. Por tanto, el F1 macro no es, en general, la media armónica de la precisión macro y la exhaustividad macro.
+
+La accuracy exige acertar el conjunto completo de etiquetas de un artículo:
+\begin{equation}
+ \mathrm{Acc}_{\mathrm{exacta}}=\frac{1}{N}\sum_{i=1}^{N}\mathbb{I}\!\left(\hat{\mathbf{y}}_i=\mathbf{y}_i\right).
+\end{equation}
+La Hamming loss mide la fracción de decisiones binarias erróneas:
+\begin{equation}
+ \mathrm{HL}=\frac{1}{28N}\sum_{i=1}^{N}\sum_{c=1}^{28}\mathbb{I}(\hat{y}_{ic}\ne y_{ic}).
+\end{equation}
+Un valor elevado de F1 es deseable, mientras que una Hamming loss menor indica menos errores. Estas métricas describen propiedades diferentes: una estrategia conservadora puede mejorar la coincidencia exacta y, al mismo tiempo, perder exhaustividad en categorías minoritarias.
+
+\subsection{Sistemas base proporcionados}
+El enunciado ofrece dos referencias entrenadas únicamente con el resumen: Multinomial Naive Bayes con CountVectorizer y un ajuste de RoBERTa-base con longitud máxima de 128 tokens. Sus resultados publicados se recogen en la tabla~\ref{tab:baselines}. Son valores facilitados por la organización y no ejecuciones propias bajo nuestra partición; por ello se mantienen separados de las comparaciones internas.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Resultados de referencia publicados en el enunciado de la tarea.}
+\label{tab:baselines}
+\begin{tabular}{lrrrrr}
+\toprule
+Sistema base & Accuracy & Precisión & Recall & F1 macro & Hamming loss\\
+\midrule
+Multinomial NB & \num{0.111} & \num{0.113} & \num{0.495} & \num{0.143} & \num{0.084}\\
+RoBERTa-base & \num{0.371} & \num{0.145} & \num{0.160} & \num{0.138} & \num{0.034}\\
+\bottomrule
+\end{tabular}
+\end{table}

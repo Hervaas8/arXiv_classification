@@ -1,0 +1,41 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Soporte por categoría y umbrales del ensemble Qwen original.}
+\label{tab:categorias}
+\begin{tabular}{lrrrr}
+\toprule
+Categoría & Train efectivo & Validación & Holdout & $t_c$ \\
+\midrule
+cs.AI & \num{3148} & \num{905} & \num{918} & \num{0.4725} \\
+cs.CL & \num{494} & \num{154} & \num{160} & \num{0.5275} \\
+cs.CR & \num{192} & \num{50} & \num{46} & \num{0.6550} \\
+cs.CV & \num{13853} & \num{4034} & \num{4090} & \num{0.5100} \\
+cs.CY & \num{57} & \num{14} & \num{18} & \num{0.5300} \\
+cs.DC & \num{59} & \num{14} & \num{14} & \num{0.6600} \\
+cs.GR & \num{181} & \num{55} & \num{52} & \num{0.5550} \\
+cs.HC & \num{28} & \num{6} & \num{6} & \num{0.4250} \\
+cs.IR & \num{96} & \num{29} & \num{23} & \num{0.6050} \\
+cs.IT & \num{29} & \num{7} & \num{7} & \num{0.4250} \\
+cs.LG & \num{12017} & \num{3400} & \num{3359} & \num{0.4100} \\
+cs.MA & \num{124} & \num{33} & \num{33} & \num{0.5550} \\
+cs.MM & \num{146} & \num{36} & \num{49} & \num{0.3525} \\
+cs.NE & \num{356} & \num{94} & \num{94} & \num{0.4875} \\
+cs.RO & \num{738} & \num{203} & \num{205} & \num{0.5375} \\
+cs.SI & \num{184} & \num{65} & \num{65} & \num{0.5925} \\
+cs.SY & \num{48} & \num{13} & \num{12} & \num{0.4175} \\
+eess.IV & \num{883} & \num{281} & \num{278} & \num{0.4300} \\
+eess.SP & \num{157} & \num{46} & \num{49} & \num{0.3550} \\
+eess.SY & \num{48} & \num{13} & \num{12} & \num{0.4250} \\
+math.IT & \num{29} & \num{7} & \num{7} & \num{0.4250} \\
+math.OC & \num{181} & \num{47} & \num{46} & \num{0.4075} \\
+math.ST & \num{30} & \num{7} & \num{7} & \num{0.4250} \\
+physics.chem-ph & \num{14} & \num{5} & \num{4} & \num{0.4250} \\
+stat.AP & \num{32} & \num{7} & \num{10} & \num{0.4250} \\
+stat.ME & \num{33} & \num{9} & \num{9} & \num{0.4250} \\
+stat.ML & \num{6697} & \num{1802} & \num{1779} & \num{0.4600} \\
+stat.TH & \num{30} & \num{7} & \num{7} & \num{0.4250} \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}\begin{minipage}{.97\linewidth}\footnotesize Los soportes de validación y holdout cuentan las filas originales. Los umbrales se ajustaron con validación y se heredaron en la exportación calibrada del reentrenamiento final; también se generó una exportación alternativa con umbral 0,5.\end{minipage}
+\end{table}

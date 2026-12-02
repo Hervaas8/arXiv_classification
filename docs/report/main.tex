@@ -1,0 +1,87 @@
+% Proyecto autónomo: compilar main.tex con XeLaTeX + BibTeX (Overleaf).
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[utf8]{inputenc}\fi
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{mathpazo}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.6cm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,tabularx,longtable,array,multirow}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,},group-separator={\,},group-minimum-digits=4,group-digits=integer}
+\usepackage{caption,subcaption}
+\captionsetup{font=small,labelfont=bf,skip=7pt}
+\usepackage{enumitem}
+\setlist{nosep,topsep=5pt}
+\usepackage{placeins}
+\usepackage{flafter}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\definecolor{azul}{HTML}{18344D}
+\definecolor{verde}{HTML}{287C82}
+\definecolor{gris}{HTML}{5F6B75}
+\usepackage[colorlinks=true,linkcolor=azul,citecolor=verde,urlcolor=azul,bookmarksnumbered=true]{hyperref}
+\usepackage{bookmark}
+\input{config}
+\hypersetup{pdftitle={Clasificación multietiqueta de artículos científicos de arXiv},pdfauthor={Autores del trabajo}}
+\titleformat{\section}{\Large\bfseries\color{azul}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{azul}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus 1ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .7ex}{.8ex}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{1.1em}
+\linespread{1.07}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{3}
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{.93}
+\renewcommand{\textfraction}{.06}
+\renewcommand{\floatpagefraction}{.8}
+\graphicspath{{figures/}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gris}Clasificación multietiqueta de artículos científicos}
+\fancyhead[R]{\small\color{gris}LC \textperiodcentered{} MIARFID}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\Fone}{\ensuremath{F_{1,\mathrm{macro}}}}
+\newcommand{\archivo}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\fuentepropia}{Fuente: elaboración propia a partir de los registros experimentales.}
+\begin{document}
+\hypersetup{pageanchor=false}
+\input{sections/00_portada}
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\input{sections/01_resumen}
+\clearpage
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\input{sections/02_introduccion}
+\input{sections/03_tarea_dataset}
+\ifMostrarClasicos\input{sections/04_modelos_clasicos}\fi
+\input{sections/05_transformers_protocolo}
+\input{sections/06_transformers_encoders}
+\input{sections/07_transformers_qwen}
+\input{sections/08_transformers_complementos}
+\input{sections/09_transformers_reentrenamiento}
+\input{sections/10_resultados_discusion}
+\input{sections/11_conclusiones}
+\FloatBarrier
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+\clearpage
+\appendix
+\input{sections/12_anexos}
+\end{document}

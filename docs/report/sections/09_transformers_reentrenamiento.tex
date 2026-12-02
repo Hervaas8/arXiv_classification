@@ -1,0 +1,35 @@
+\subsection{Evaluación en holdout y reentrenamientos}
+\label{sec:refit}
+Una vez fijadas determinadas configuraciones mediante validación, se compara su aplicación a holdout entrenando solo con train y reentrenando desde el modelo preentrenado con train más validación. La unión se deduplica y contiene \num{27683} registros exactos únicos. Los hiperparámetros, las épocas y los umbrales se fijan antes de consultar la evaluación correspondiente.
+
+\input{tables/08_holdout}
+
+SciBERT pasa de \num{0.3451} a \num{0.3416}; el ensemble Qwen seleccionado, de \num{0.4134} a \num{0.4064}. En estas ejecuciones no se observa una mejora de F1 macro por añadir validación al entrenamiento. No se concluye que entrenar con más datos sea perjudicial: se trata de comparaciones concretas con variabilidad de optimización y umbrales heredados, cuya adecuación puede cambiar al reentrenar. La ponderación de positivos y el calendario también deben recalcularse coherentemente con el nuevo volumen.
+
+\subsubsection{Entrenamiento final con todos los datos etiquetados}
+Para la entrega final se congela la receta del ensemble y se reentrenan sus miembros utilizando train, validación y el antiguo holdout. Tras eliminar copias exactas, se obtienen \num{32584} ejemplos. Los adaptadores y la cabeza se inicializan de nuevo desde los checkpoints preentrenados; no se continúa el entrenamiento de una versión que haya utilizado holdout para decidir su parada.
+
+Se conserva el horizonte lineal de cuatro épocas y se escala el número de pasos y warmup al nuevo conjunto. Cada miembro ejecuta el número de épocas fijado durante la fase de desarrollo, según la tabla~\ref{tab:miembros}. No se realiza selección de checkpoint ni early stopping con los datos ahora integrados en entrenamiento.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Composición del ensemble reentrenado con todos los datos etiquetados.}
+\label{tab:miembros}
+\begin{tabular}{lrrrr}
+\toprule
+Miembro & Semilla & LR cabeza & Épocas & Peso\\
+\midrule
+Qwen 4B & 42 & $3\times10^{-4}$ & 2 & 0,25\\
+Qwen 4B & 123 & $3\times10^{-4}$ & 3 & 0,25\\
+Qwen 8B & 42 & $10^{-3}$ & 2 & 0,25\\
+Qwen 8B & 123 & $10^{-3}$ & 1 & 0,25\\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}\begin{minipage}{.97\linewidth}\footnotesize
+Todos los miembros utilizan LoRA con LR $10^{-4}$, rango 16, $\alpha=32$, dropout de 0,05, longitud máxima de 512 tokens, BCE ponderada con límite 10 y batch efectivo de 32.
+\end{minipage}
+\end{table}
+
+Se generan predicciones con dos reglas de decisión ya definidas: los umbrales heredados del ensemble original y un corte fijo de 0,5. Los umbrales heredados no se reajustan sobre ejemplos usados para entrenar el modelo final. La entrega con los umbrales ajustados heredados obtiene \num{0.244} en la evaluación oficial, según el resultado confirmado por los autores. Este valor corresponde a test; el antiguo holdout ya no puede proporcionar una evaluación independiente de esta versión.
+
+Antes de exportar, se comprueban la recarga de adaptadores y cabeza, el orden de las 28 categorías y la correspondencia de textos y filas. Cada archivo de entrega es un ZIP con un único CSV denominado \archivo{dataset_test_preds.csv}, que contiene \archivo{titles}, \archivo{summaries} y \archivo{terms} en el orden original de los \num{4885} artículos.

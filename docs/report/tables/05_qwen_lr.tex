@@ -1,0 +1,15 @@
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Primera comparación de learning rates en Qwen 4B con LoRA.}
+\label{tab:qwenlr}
+\begin{tabular}{lrrr}
+\toprule
+LR de LoRA & F1 validación & DE & F1 cruzado \\
+\midrule
+$5\times10^{-5}$ & \num{0.3925} & \num{0.0191} & \num{0.3758} \\
+$10^{-4}$ & \num{0.4069} & \num{0.0049} & \num{0.3755} \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}\begin{minipage}{.97\linewidth}\footnotesize Cabeza con LR $10^{-3}$, cuatro épocas y semillas 42 y 123. El resto de la receta se mantiene fijo.\end{minipage}
+\end{table}

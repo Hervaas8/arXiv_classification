@@ -1,0 +1,13 @@
+theme,train_documents,train_rate,test_documents,test_rate,pattern
+vision_images_video,12128,0.532443585916235,2547,0.5213920163766632,\b(?:computer vision|images?|videos?|visual|vision)\b
+language_llm_nlp,816,0.03582404074106594,1012,0.20716479017400205,\b(?:large language models?|language models?|llms?|natural language processing|machine translation|text generation|question answering|language understanding|text summarization)\b
+diffusion,115,0.005048731231890421,648,0.13265097236438075,\bdiffusion\b
+foundation_models,0,0.0,355,0.07267144319344933,\bfoundation models?\b
+multimodal,666,0.02923873913425235,823,0.168474923234391,\b(?:multimodal|multi[ -]modal|vision[ -]language)\b
+graph_neural,1131,0.04965317411537448,145,0.02968270214943705,\b(?:graph neural networks?|graph convolutional|gnns?)\b
+reinforcement_learning,2972,0.1304767758363333,587,0.12016376663254862,\breinforcement learning\b
+robotics,839,0.03683378698744402,161,0.032958034800409416,\b(?:robots?|robotic|robotics|robot learning|robotic manipulation|motion planning)\b
+statistical_inference,585,0.025682676266573008,124,0.025383828045035823,\b(?:statistical inference|hypothesis test(?:ing|s)?|confidence intervals?|asymptotic|estimators?|bayesian inference)\b
+convolutional_cnn,4320,0.18965668627623145,254,0.051995905834186285,\b(?:convolutional|cnns?)\b
+signals_wireless,76,0.0033365528141188865,21,0.004298874104401228,\b(?:signal processing|beamforming|wireless communications?|channel estimation)\b
+retrieval_search,53,0.0023268065677408026,30,0.006141248720573183,\b(?:information retrieval|search engines?|document retrieval|retrieval[ -]augmented)\b

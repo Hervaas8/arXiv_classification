@@ -1,0 +1,26 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.0}
+\caption{Ablaciones controladas de SciBERT con semillas 42 y 123.}
+\label{tab:ablationall}
+\begin{tabular}{lrrr}
+\toprule
+Configuración & F1 validación & DE & F1 cruzado \\
+\midrule
+Referencia: CLS & \num{0.3679} & \num{0.0117} & \num{0.3514} \\
+CLS de las últimas 4 capas & \num{0.3643} & \num{0.0040} & \num{0.3449} \\
+Media + LR por capas & \num{0.3606} & \num{0.0058} & \num{0.3389} \\
+Keywords sintéticas & \num{0.3580} & \num{0.0001} & \num{0.3350} \\
+MLM adicional (1 época) & \num{0.3548} & \num{0.0053} & \num{0.3257} \\
+LR por capas (0,95) & \num{0.3536} & \num{0.0116} & \num{0.3470} \\
+Media de tokens & \num{0.3530} & \num{0.0200} & \num{0.3398} \\
+Media; LR 3e-5 & \num{0.3498} & \num{0.0020} & \num{0.3285} \\
+Media; LR 1e-5 & \num{0.3478} & \num{0.0280} & \num{0.3282} \\
+LR por capas (0,90) & \num{0.3466} & \num{0.0046} & \num{0.3328} \\
+Media de las últimas 4 capas & \num{0.3463} & \num{0.0158} & \num{0.3304} \\
+MLM adicional (3 épocas) & \num{0.3445} & \num{0.0009} & \num{0.3352} \\
+Solo resumen & \num{0.3418} & \num{0.0066} & \num{0.3229} \\
+\bottomrule
+\end{tabular}
+\end{table}

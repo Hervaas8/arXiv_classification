@@ -1,0 +1,37 @@
+\subsection{Comparación de encoders generales y científicos}
+\label{sec:encoders}
+Se consideran RoBERTa-base, ModernBERT, DeBERTa-v3~\citep{he2023debertav3}, SciBERT y SPECTER2. RoBERTa revisa la receta de preentrenamiento de BERT~\citep{liu2019roberta}; ModernBERT incorpora cambios destinados a mejorar la eficiencia y el contexto disponible en encoders bidireccionales~\citep{warner2024modernbert}. SciBERT se preentrena sobre publicaciones científicas~\citep{beltagy2019scibert}, mientras que SPECTER2 se orienta a representaciones científicas para varios formatos de tarea~\citep{singh2023scirepeval}.
+
+La comparación utiliza título y resumen, longitud máxima de 512 tokens, pérdida BCE ponderada y batch efectivo de 32. Las configuraciones de referencia emplean AdamW, weight decay de 0,01, warmup del 10\,\%, un máximo de ocho épocas y paciencia de dos. Se exploran tasas de aprendizaje y se comparan las semillas 42 y 123 con la misma política de umbrales. Las tasas concretas elegidas para la tabla corresponden a las configuraciones resumidas en los registros verificados.
+
+\input{tables/02_encoders}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=.97\linewidth]{04_encoders.pdf}
+\caption{F1 macro de validación para las configuraciones de encoders seleccionadas. Las barras de error representan la desviación estándar muestral de dos semillas, no intervalos de confianza. Verde: modelos orientados a textos científicos; azul: modelos generales.}
+\label{fig:encoders}
+\end{figure}
+
+SciBERT alcanza la mejor media de esta comparación, \num{0.3679}, seguido de SPECTER2 con \num{0.3536}. ModernBERT y RoBERTa quedan en \num{0.3383} y \num{0.3304}, respectivamente. DeBERTa-v3 obtiene \num{0.2833} en la configuración resumida. Estos resultados apoyan el interés de explorar modelos científicos para la tarea, aunque no permiten atribuir toda la diferencia al corpus de preentrenamiento: también cambian la arquitectura, el tokenizador y las propiedades de optimización.
+
+El SciBERT individual de referencia, con semilla 123 y LR $2\times10^{-5}$, obtiene \num{0.3762} en validación. Esta puntuación no debe confundirse con la media de dos semillas ni con la de un ensemble. En holdout, con los mismos pesos y umbrales previamente fijados, alcanza \num{0.3451}; la comparación completa se recoge en la sección~\ref{sec:refit}.
+
+\subsubsection{Funciones de pérdida y criterio de selección}
+Se estudian una pérdida asimétrica (ASL)~\citep{benbaruch2021asymmetric}, una pérdida orientada al desbalance y la selección del checkpoint por precisión media macro (AP), manteniendo la entrada y las dos semillas. La tabla~\ref{tab:perdidas} muestra que ninguna variante supera el F1 medio de la BCE ponderada en las condiciones evaluadas.
+
+\input{tables/03_perdidas}
+
+ASL alcanza \num{0.3541} y presenta mayor variación entre semillas. La pérdida distribution-balanced obtiene \num{0.3140}. Seleccionar por AP produce \num{0.3565}, aunque su diagnóstico cruzado de umbrales queda muy próximo al de la referencia. Las mejoras de algunas categorías no compensan las pérdidas en otras. La conclusión se limita a las recetas y presupuestos ensayados; no implica que estas funciones de pérdida sean inadecuadas en general.
+
+\subsubsection{Entrada, pooling y adaptación al dominio}
+Se agrupan las principales ablaciones de SciBERT en tres hipótesis. La primera estudia la representación del documento: resumen sin título, media de tokens y combinación de las últimas capas. La segunda modifica la optimización mediante tasas de aprendizaje decrecientes por capa. La tercera busca adaptación al dominio con preentrenamiento adicional MLM y keywords sintéticas.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=.97\linewidth]{05_ablaciones.pdf}
+\caption{Cambio en F1 macro medio respecto a SciBERT de referencia, utilizando las mismas semillas 42 y 123. Cada variante se compara con \num{0.3679}; los valores negativos indican una disminución. El inventario completo aparece en el anexo.}
+\label{fig:ablaciones}
+\end{figure}
+
+La combinación CLS de las cuatro últimas capas es la variante más próxima a la referencia, con \num{0.3643}. El uso exclusivo del resumen reduce la media a \num{0.3418}, lo que respalda conservar el título en esta receta. El pooling medio, las tasas por capa y los snapshots de MLM estudiados tampoco mejoran la referencia. Los snapshots de una y tres épocas de MLM proceden de un mismo entrenamiento con horizonte de tres épocas; su comparación no aísla todos los efectos posibles de un calendario distinto.
+
+Las keywords sintéticas alcanzan \num{0.3580} en las semillas emparejadas. Este resultado mide el procedimiento de generación ensayado, no la utilidad de las keywords reales del test. Como ese campo no existe en los datos etiquetados originales, su aprovechamiento requiere controlar el cambio de distribución entre las keywords sintéticas y las proporcionadas. Se evita introducirlas sin una validación equivalente en la receta final.

@@ -1,0 +1,47 @@
+[
+  {
+    "epoch": 1,
+    "global_step": 713,
+    "train_loss": 0.20883757650497492,
+    "validation_at_0_5": {
+      "loss": 0.13222135643566418,
+      "f1": 0.33502773849827233,
+      "precision": 0.29015413373593785,
+      "recall": 0.4849536382157487,
+      "accuracy": 0.46245969599263015,
+      "hamming_loss": 0.02879954376960365
+    },
+    "elapsed_seconds": 5239.753253112547,
+    "checkpoint": "archived-runs/qwen14b_final_v1/runs/qwen3_14b_title512_lora_lr1em4_head3em4_seed42_epochs3_schedule4_job46757_task0/checkpoint-epoch-1"
+  },
+  {
+    "epoch": 2,
+    "global_step": 1426,
+    "train_loss": 0.11452813452430896,
+    "validation_at_0_5": {
+      "loss": 0.13011395023401004,
+      "f1": 0.39231866963917267,
+      "precision": 0.3351529761377942,
+      "recall": 0.521167596119201,
+      "accuracy": 0.4492553354828804,
+      "hamming_loss": 0.029430150687635718
+    },
+    "elapsed_seconds": 5238.46359079238,
+    "checkpoint": "archived-runs/qwen14b_final_v1/runs/qwen3_14b_title512_lora_lr1em4_head3em4_seed42_epochs3_schedule4_job46757_task0/checkpoint-epoch-2"
+  },
+  {
+    "epoch": 3,
+    "global_step": 2139,
+    "train_loss": 0.06998491072837229,
+    "validation_at_0_5": {
+      "loss": 0.1750540813588366,
+      "f1": 0.35205996899964437,
+      "precision": 0.3783796700814042,
+      "recall": 0.388877401353219,
+      "accuracy": 0.4517119606939966,
+      "hamming_loss": 0.028656971770744225
+    },
+    "elapsed_seconds": 5241.495085139759,
+    "checkpoint": "archived-runs/qwen14b_final_v1/runs/qwen3_14b_title512_lora_lr1em4_head3em4_seed42_epochs3_schedule4_job46757_task0/checkpoint-epoch-3"
+  }
+]

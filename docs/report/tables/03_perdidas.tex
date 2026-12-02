@@ -1,0 +1,17 @@
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Funciones de pérdida y criterio de selección en SciBERT.}
+\label{tab:perdidas}
+\begin{tabular}{lrrr}
+\toprule
+Configuración & F1 validación & DE & F1 cruzado \\
+\midrule
+BCE ponderada; selección F1 & \num{0.3679} & \num{0.0117} & \num{0.3514} \\
+BCE ponderada; selección AP & \num{0.3565} & \num{0.0123} & \num{0.3515} \\
+ASL & \num{0.3541} & \num{0.0202} & \num{0.3392} \\
+Distribution-balanced & \num{0.3140} & \num{0.0045} & \num{0.3049} \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}\begin{minipage}{.97\linewidth}\footnotesize Mismas semillas 42 y 123, entrada y presupuesto de entrenamiento. La escala de pérdida no es comparable entre objetivos diferentes.\end{minipage}
+\end{table}

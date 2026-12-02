@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Comparación de encoders con la política común de umbrales.}
+\label{tab:encoders}
+\begin{tabular}{lrrrr}
+\toprule
+Modelo & LR & F1 validación & DE & F1 cruzado \\
+\midrule
+DeBERTa-v3 & $3\times10^{-5}$ & \num{0.2833} & \num{0.0210} & \num{0.2715} \\
+RoBERTa-base & $2\times10^{-5}$ & \num{0.3304} & \num{0.0034} & \num{0.3050} \\
+ModernBERT & $3\times10^{-5}$ & \num{0.3383} & \num{0.0103} & \num{0.3264} \\
+SPECTER2 & $2\times10^{-5}$ & \num{0.3536} & \num{0.0020} & \num{0.3288} \\
+SciBERT & $2\times10^{-5}$ & \num{0.3679} & \num{0.0117} & \num{0.3514} \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}\begin{minipage}{.97\linewidth}\footnotesize Media de las semillas 42 y 123. DE: desviación estándar muestral. F1 cruzado: ajuste de umbrales en tres bloques de validación separados por grupos. Esta medida no incluye una selección independiente del modelo.\end{minipage}
+\end{table}

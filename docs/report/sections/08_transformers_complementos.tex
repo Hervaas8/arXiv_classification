@@ -1,0 +1,19 @@
+\subsection{Métodos complementarios y líneas exploratorias}
+\subsubsection{Vecinos próximos sobre representaciones de SciBERT}
+Se investiga la combinación de las puntuaciones de SciBERT con una señal kNN obtenida a partir de sus representaciones ajustadas. Los ejemplos de entrenamiento se agregan por grupo: se promedian vectores normalizados y se utiliza la unión de sus etiquetas. Así, distintas copias de un mismo grupo no ocupan varios puestos entre los vecinos de una consulta.
+
+La versión enviada combina cuatro semillas de SciBERT, tres vecinos, voto softmax con temperatura 0,1 y un peso kNN de 0,4. Su F1 de validación aumenta de \num{0.3749} a \num{0.3912}, y el diagnóstico cruzado de umbrales pasa de \num{0.3635} a \num{0.3822}. Sin embargo, el resultado oficial de esta variante es \num{0.172}. Esta discrepancia indica una transferencia insuficiente de la receta, pero no permite atribuir causalmente la caída a kNN: no se dispone de una comparación oficial emparejada entre este ensemble y su versión sin vecinos.
+
+\input{tables/09_knn}
+
+La dependencia de vecindarios construidos con el corpus de entrenamiento es una posible fuente de fragilidad ante cambios del contenido. También pueden influir la calibración y la frecuencia de las categorías. Estas explicaciones se presentan como hipótesis y no como causas demostradas del resultado.
+
+\subsubsection{Keywords y cambios de distribución}
+El campo \archivo{keywords} del test contiene 29 expresiones distintas y no coincide con las 28 categorías objetivo. El diagnóstico identifica \num{6252} asignaciones, aproximadamente 1,28 por artículo, con calidad y presencia textual variables. Las keywords no se tratan como etiquetas verdaderas ni se añaden directamente a una entrada cuyo entrenamiento no incluía un campo equivalente.
+
+Se explora la generación de keywords sintéticas en los datos etiquetados, sin observar mejora frente a la referencia de SciBERT. También se estudian correcciones de distribución y validación sensible al dominio. Los diagnósticos no proporcionan una mejora suficientemente consistente para incorporarlas a la receta final. Estimar prevalencias a partir de puntuaciones del propio modelo exige hipótesis sobre sus errores; no equivale a observar las categorías reales del test.
+
+\subsubsection{Diagnóstico de un clasificador con etiquetas textuales}
+Como línea adicional se evalúa GLiClass v4 9B en modo zero-shot, utilizando nombres de categorías y un prompt fijo~\citep{gliclass2026model}. En la validación original alcanza aproximadamente \num{0.2958} con umbrales ajustados y \num{0.2765} en el diagnóstico cruzado, frente a \num{0.4212} y \num{0.4025} del ensemble Qwen. Las mezclas estudiadas no muestran una mejora consistente en los dos ámbitos de validación revisados. El diagnóstico no sustituye a una evaluación supervisada del modelo.
+
+El ajuste supervisado de GLiClass se considera una ampliación independiente. Esta versión de la memoria limita las conclusiones cuantitativas a los experimentos ya cerrados y verificados; no incorpora puntuaciones de entrenamientos en curso.

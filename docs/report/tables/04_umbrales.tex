@@ -1,0 +1,16 @@
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Efecto de la decisión por umbrales en el ensemble Qwen seleccionado.}
+\label{tab:umbrales}
+\begin{tabular}{lrrr}
+\toprule
+Regla de decisión & F1 macro & Accuracy & Hamming loss \\
+\midrule
+Umbral fijo 0,5 & \num{0.3758} & \num{0.4761} & \num{0.0274} \\
+Umbrales ajustados & \num{0.4212} & \num{0.4614} & \num{0.0281} \\
+Ajuste cruzado de umbrales & \num{0.4025} & \num{0.4568} & \num{0.0285} \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}\begin{minipage}{.97\linewidth}\footnotesize Las tres filas utilizan las mismas probabilidades de validación. La segunda ajusta y evalúa umbrales sobre los mismos datos; la tercera separa únicamente ese ajuste mediante grupos.\end{minipage}
+\end{table}

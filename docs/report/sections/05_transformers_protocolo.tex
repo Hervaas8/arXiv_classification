@@ -1,0 +1,81 @@
+\section{Modelos basados en Transformers}
+\label{sec:transformers}
+Los Transformers permiten adaptar representaciones preentrenadas a la clasificación de documentos~\citep{vaswani2017attention}. En esta línea se estudian encoders generales y científicos, seguidos de modelos Qwen adaptados mediante LoRA. El protocolo descrito a continuación corresponde a esta parte del trabajo: no se presupone que el procesamiento o la validación de la línea clásica sean idénticos.
+
+\subsection{Preparación de datos y control de duplicados}
+Las etiquetas se convierten en vectores binarios de 28 posiciones, manteniendo un orden fijo en todas las ejecuciones y archivos de predicciones. Los textos se preparan normalizando los espacios en blanco. Se conserva la información lingüística del título y del resumen, sin aplicar stemming ni eliminar sistemáticamente palabras funcionales.
+
+La inspección inicial detectó numerosas repeticiones. Para reducir el riesgo de que copias de un artículo aparecieran en entrenamiento y evaluación, se construyeron grupos mediante componentes conexas: dos registros se relacionan cuando comparten el título o el resumen tras normalizar espacios y aplicar \emph{casefold}. Los campos vacíos no se utilizan para establecer coincidencias. La relación se cierra transitivamente, de modo que cada componente se asigna íntegramente a una partición.
+
+Este criterio de agrupación es distinto de la eliminación de copias exactas. En entrenamiento se conserva una sola copia de cada combinación de título original, resumen original y conjunto canónico de etiquetas. Por ello, variantes de formato o registros con anotaciones diferentes pueden permanecer dentro de un mismo grupo. Los \num{30507} registros iniciales de train se reducen a \num{22790} ejemplos efectivos.
+
+En el protocolo principal se conservaron todas las filas de validación y holdout. La separación por grupos evita compartir coincidencias de título o resumen normalizados entre particiones, pero no impide que un texto repetido dentro de evaluación contribuya varias veces a la métrica. Esta decisión afecta al peso relativo de los ejemplos y al ajuste de umbrales. Las revisiones posteriores con deduplicación exacta se tratan como análisis de sensibilidad, sin sustituir retrospectivamente los resultados originales. El procedimiento tampoco garantiza detectar paráfrasis o versiones de un artículo sin coincidencias textuales.
+
+\subsection{Partición y funciones de cada conjunto}
+La división se realiza sobre los grupos anteriores mediante estratificación multietiqueta iterativa~\citep{sechidis2011stratification}. Se fijan proporciones objetivo del 70\,\%, 15\,\% y 15\,\%, con semilla 42 en la primera división y 43 en la segunda. La asignación por grupos produce pequeñas desviaciones respecto a los porcentajes nominales. La tabla~\ref{tab:particiones} distingue registros, grupos y copias exactas únicas.
+
+\input{tables/01_particiones}
+
+Entrenamiento se utiliza para ajustar los pesos del modelo. Validación se emplea para comparar configuraciones, seleccionar checkpoints y determinar los umbrales. Holdout proporciona comprobaciones descriptivas de configuraciones previamente fijadas, sin utilizar sus etiquetas para ajustar los umbrales. Al haberse consultado en varias fases del proyecto, no se interpreta como una evaluación completamente independiente de toda la investigación. El test oficial permanece sin etiquetas accesibles al equipo.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=.98\linewidth]{01_protocolo.pdf}
+\caption{Flujo del protocolo de Transformers. La deduplicación de train se aplica después de asignar los grupos a las particiones. Las decisiones de configuración y umbrales se basan en validación. \fuentepropia}
+\label{fig:protocolo}
+\end{figure}
+
+La comparación principal utiliza una partición fija para mantener constantes los ejemplos y contener el coste de entrenamiento. Las comprobaciones cruzadas introducidas más adelante dividen únicamente la validación para estudiar los umbrales; no reentrenan el Transformer en varios folds.
+
+\subsection{Desbalance y representación de la entrada}
+En el entrenamiento efectivo, las categorías presentan entre 14 y \num{13853} ejemplos positivos. La media de etiquetas por registro es \num{1.7501}, con un máximo observado de cuatro. La figura~\ref{fig:desbalance} muestra la diferencia de soporte entre categorías y la distribución de cardinalidad. Esta disparidad motiva tanto el uso de F1 macro como la exploración de pérdidas ponderadas.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=.97\linewidth]{02_desbalance.pdf}
+\caption{Distribución de etiquetas en los \num{22790} registros efectivos de entrenamiento: (a) soporte por categoría, con eje logarítmico; (b) número de etiquetas por registro. Los recuentos se calculan después de eliminar las copias exactas de train.}
+\label{fig:desbalance}
+\end{figure}
+
+Se comparan dos formatos de entrada: el resumen por sí solo y la concatenación del título y el resumen, separados por dos saltos de línea. El segundo formato conserva una señal temática breve al comienzo de la secuencia y se adopta como referencia tras la comparación experimental. La normalización previa no convierte el texto a minúsculas de forma global; cada tokenizador mantiene su comportamiento específico.
+
+La longitud se estudia con una muestra aleatoria de \num{3000} registros del CSV original y semilla 42, utilizando el tokenizador de RoBERTa. Para título y resumen se obtiene una mediana de 243 tokens y un percentil 95 de 354. Con un límite de 128 tokens, el 97,4\,\% de las entradas de la muestra excede el máximo; con 256, el 42,4\,\%; con 512, ninguna. Estos valores describen esa muestra y ese tokenizador, sin garantizar ausencia de truncamiento en todos los modelos o artículos.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=.94\linewidth]{03_truncamiento.pdf}
+\caption{Porcentaje de entradas título--resumen que exceden cada límite, medido con el tokenizador de RoBERTa. La selección de 512 tokens se apoya en esta auditoría inicial y se revisa al cambiar de tokenizador.}
+\label{fig:tokens}
+\end{figure}
+
+\subsection{Entrenamiento multietiqueta y reproducibilidad}
+Cada modelo produce 28 logits, transformados mediante una sigmoide para obtener puntuaciones entre cero y uno. La receta de referencia utiliza entropía cruzada binaria ponderada sobre logits. Para la categoría $c$, su peso positivo se calcula exclusivamente con entrenamiento:
+\begin{equation}
+ w_c=\operatorname{clip}\!\left(\sqrt{\frac{N-n_c}{n_c}},\,1,\,10\right),
+\end{equation}
+siendo $n_c$ su número de positivos. La pérdida media es
+\begin{equation}
+ \mathcal{L}=-\frac{1}{28N}\sum_{i,c}\left[w_c y_{ic}\log\sigma(z_{ic})+(1-y_{ic})\log\bigl(1-\sigma(z_{ic})\bigr)\right].
+\end{equation}
+El peso aumenta la contribución de los positivos de clases poco frecuentes y su límite evita incrementos excesivos. Como la ponderación modifica el objetivo, las salidas de la sigmoide no se interpretan automáticamente como probabilidades posteriores calibradas.
+
+Las ejecuciones se realizan en GPU NVIDIA L40S de aproximadamente 46\,GB, gestionadas mediante Slurm. Se utiliza precisión mixta, acumulación de gradientes y padding dinámico cuando corresponde. Los manifiestos guardan las filas utilizadas, el orden de etiquetas, las semillas, los hiperparámetros y los checkpoints. Las predicciones de validación se conservan para recalcular métricas y comparar reglas de decisión sin repetir el entrenamiento.
+
+La selección estándar del checkpoint se basa en F1 macro con umbral fijo 0,5. Después se ajustan los umbrales con la política común. Esta separación evita modificar simultáneamente la regla de selección del checkpoint y la decisión final en cada comparación. Las variantes que cambian explícitamente el criterio de selección se identifican como tales.
+
+\subsection{Ajuste y evaluación de umbrales}
+\label{sec:umbrales}
+La decisión binaria se obtiene mediante $\hat y_{ic}=\mathbb{I}(p_{ic}\geq t_c)$. Un único umbral de 0,5 no tiene por qué maximizar F1 macro, especialmente con entrenamiento ponderado y categorías de soportes distintos. Sin embargo, ajustar libremente un umbral por clase puede sobreajustar las categorías con pocos positivos.
+
+Se fija una política común para todos los candidatos comparables. Primero se busca un umbral global $t_g$ que maximice F1 macro en validación. A continuación se obtiene el mejor umbral local $t_c^{\mathrm{local}}$ para cada categoría con al menos diez positivos y diez negativos. La decisión final suaviza ambas estimaciones:
+\begin{equation}
+ t_c=\tfrac12 t_g+\tfrac12 t_c^{\mathrm{local}}.
+\end{equation}
+Cuando no se cumple el soporte mínimo, se utiliza directamente $t_g$. Se explora una rejilla fina, detallada en el anexo. Los empates del umbral global se resuelven por proximidad a 0,5 y los locales por proximidad a $t_g$. La política se mantiene constante entre modelos, pero sus valores numéricos se vuelven a estimar para cada candidato y para cada ensemble usando sus propias predicciones de validación.
+
+Se distinguen dos puntuaciones. La primera ajusta y mide los umbrales en toda la validación, por lo que es optimista respecto al efecto del propio ajuste. La segunda divide validación en tres bloques mediante \archivo{GroupKFold}: ajusta los umbrales en dos y evalúa en el restante, sin compartir grupos. Las decisiones de los tres bloques se reúnen para calcular la métrica. Esta comprobación evalúa el ajuste de umbrales; los pesos y checkpoints ya se eligieron usando validación, de modo que no constituye una evaluación independiente del procedimiento completo.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=.94\linewidth]{06_umbrales.pdf}
+\caption{Comparación de umbral global, local por categoría y suavizado en SciBERT. Cada barra es la media de las semillas 42 y 123. El mayor F1 aparente del ajuste local no se mantiene al separar el ajuste y la medida por grupos.}
+\label{fig:umbrales}
+\end{figure}
+
+En SciBERT, el ajuste local libre alcanza \num{0.3866} al medir sobre los mismos datos utilizados para ajustarlo, pero baja a \num{0.3440} en la comprobación cruzada. El suavizado obtiene \num{0.3679} y \num{0.3514}, respectivamente. Se adopta esta última política como compromiso entre flexibilidad y estabilidad. Los umbrales se congelan antes de aplicar cada sistema a holdout o test.

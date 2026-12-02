@@ -1,0 +1,14 @@
+{
+  "seeds": [
+    42,
+    123,
+    2026,
+    7
+  ],
+  "k": 3,
+  "alpha": 0.4,
+  "voting": "softmax",
+  "temperature": 0.1,
+  "duplicate_policy": "mean normalized vectors per training group, union of labels, one group per neighbor",
+  "name": "ensemble4_k3_softmax"
+}

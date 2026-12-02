@@ -1,0 +1,36 @@
+\section{Resultados oficiales y discusión}
+\label{sec:resultados}
+\subsection{Comparación en el test de la competición}
+La tabla~\ref{tab:test} reúne las puntuaciones oficiales comunicadas por los autores. Estas cifras proceden de la evaluación externa, ya que el equipo no dispone de las etiquetas del test. El resultado de la línea clásica se incorpora como referencia común; su metodología y experimentación interna corresponden a su apartado específico.
+
+\input{tables/10_test}
+
+El ensemble Qwen original alcanza \num{0.238}, por encima de los otros sistemas enviados recogidos en la tabla. Su reentrenamiento con todos los datos etiquetados y umbrales ajustados heredados obtiene \num{0.244}: una mejora absoluta de \num{0.006}, equivalente a 0,6 puntos porcentuales de F1 macro. La mejora observada no demuestra por sí sola significación estadística ni permite separar los efectos de los datos adicionales, la optimización y la transferencia de umbrales.
+
+La versión SciBERT evaluada oficialmente incluye kNN y un ensemble de cuatro semillas. Por tanto, su \num{0.172} no puede compararse como si correspondiera al SciBERT individual que obtuvo \num{0.3451} en holdout. Tampoco existe una entrega oficial equivalente sin kNN con la que aislar el efecto de los vecinos. Identificar exactamente las variantes evita atribuir a una arquitectura diferencias producidas por otros componentes del sistema.
+
+Los resultados de validación del ensemble Qwen original (\num{0.4212}) y de holdout (\num{0.4134}) son superiores a su resultado oficial (\num{0.238}). La proximidad de validación y holdout no garantiza representatividad del test cuando ambos proceden de una misma colección de desarrollo. El modelo final reentrenado con todos los datos es una versión distinta y no dispone de una validación interna independiente comparable.
+
+\subsection{Cambios observables entre entrenamiento y test}
+Se realiza un análisis descriptivo de títulos y resúmenes aplicando los mismos patrones léxicos a ambos conjuntos. Para evitar que las repeticiones dominen el recuento de entrenamiento, se utiliza un representante por grupo: \num{22778} textos. El test se analiza completo. La figura~\ref{fig:lexico} muestra una mayor presencia de referencias a modelos de lenguaje, multimodalidad y difusión en test, y una menor presencia de términos relacionados con convoluciones.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=.98\linewidth]{10_cambio_lexico.pdf}
+\caption{Frecuencia de menciones temáticas en train y test. Se aplican las mismas expresiones regulares a título y resumen; los temas pueden solaparse. Estas tasas son observaciones de vocabulario, no proporciones reales de las categorías de arXiv.}
+\label{fig:lexico}
+\end{figure}
+
+Las menciones a lenguaje, LLM y tareas NLP pasan aproximadamente del 3,6\,\% al 20,7\,\%; las de multimodalidad, del 2,9\,\% al 16,8\,\%; y las de difusión, del 0,5\,\% al 13,3\,\%. Las menciones a convoluciones o CNN descienden del 19,0\,\% al 5,2\,\%. Al mismo tiempo, la señal general de visión permanece próxima, alrededor del 53,2\,\% y el 52,1\,\%. Esto sugiere cambios de técnicas y vocabulario incluso dentro de áreas que siguen estando muy presentes.
+
+Estos resultados son compatibles con un cambio de dominio o temporal, pero no verifican las fechas de todos los artículos ni demuestran una modificación concreta de la prevalencia de etiquetas. Un artículo sobre modelos multimodales puede pertenecer a varias categorías; mencionar un LLM no implica necesariamente una etiqueta \archivo{cs.CL}. Tampoco puede atribuirse toda la caída de F1 a estas señales sin una evaluación etiquetada adicional.
+
+\subsection{Limitaciones del estudio}
+\paragraph{Duplicados y selección repetida.}
+La separación por grupos reduce la fuga de coincidencias textuales entre particiones, pero las copias conservadas en evaluación ponderan más algunos artículos. Una evaluación con un voto por artículo único puede producir cifras distintas. Además, la búsqueda de modelos y ensembles reutiliza validación. El ajuste cruzado de umbrales no elimina el sesgo de esa selección y las consultas sucesivas a holdout limitan su independencia.
+
+\paragraph{Categorías minoritarias y variabilidad.}
+F1 macro da el mismo peso a categorías con soportes muy diferentes. Pocos aciertos o errores pueden alterar apreciablemente el F1 de una clase rara. Dos semillas describen variación, pero no permiten afirmar una superioridad estadística general. El anexo desglosa el rendimiento por categoría.
+
+\paragraph{Comparabilidad y transferencia.}
+Las pruebas difieren en algunos presupuestos y modelos de partida; cada comparación identifica sus condiciones. Qwen 14B no aísla exclusivamente el tamaño frente a los checkpoints Base de 4B y 8B. Por otra parte, reentrenar y cambiar de dominio pueden alterar la distribución de puntuaciones. Heredar umbrales evita ajustarlos con ejemplos ya usados para entrenar, pero no garantiza su optimalidad. El cambio de distribución tampoco demuestra que el corte 0,5 sea mejor en test.
+\FloatBarrier

@@ -1,0 +1,16 @@
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Particiones del protocolo de Transformers y efecto de la deduplicación exacta.}
+\label{tab:particiones}
+\begin{tabular}{lrrrr}
+\toprule
+Conjunto & Registros & Porcentaje & Grupos & Únicos exactos \\
+\midrule
+Entrenamiento & \num{30507} & \num{70.04}\,\% & \num{22778} & \num{22790} \\
+Validación & \num{6513} & \num{14.95}\,\% & \num{4888} & \num{4893} \\
+Holdout & \num{6535} & \num{15.00}\,\% & \num{4898} & \num{4901} \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}\begin{minipage}{.97\linewidth}\footnotesize La experimentación principal utiliza entrenamiento deduplicado y todas las filas originales de validación y holdout. Los grupos se construyen con coincidencias de título o resumen normalizados; no equivalen a la deduplicación exacta.\end{minipage}
+\end{table}

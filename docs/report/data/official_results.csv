@@ -1,0 +1,5 @@
+system,f1,note
+TF-IDF + regresión logística + umbrales,0.191,Configuración clásica; protocolo descrito por el compañero
+SciBERT + kNN,0.172,Ensemble de cuatro semillas y kNN
+Qwen 4B + 8B (train),0.238,Ensemble original de cuatro miembros
+Qwen 4B + 8B (todos los datos),0.244,Reentrenamiento final comunicado por el usuario
